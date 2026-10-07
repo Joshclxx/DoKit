@@ -36,6 +36,7 @@
 
 /* ── Light Theme (default) ─────────────────────────── */
 :root {
+  color-scheme: light;
   --bg: #f4f9f7;
   --fg: #0b2f28;
   --surface: #ffffff;
@@ -58,6 +59,7 @@
 
 /* ── Dark Theme ────────────────────────────────────── */
 [data-theme="dark"] {
+  color-scheme: dark;
   --bg: #061713;
   --fg: #ecf8f4;
   --surface: #0d261f;

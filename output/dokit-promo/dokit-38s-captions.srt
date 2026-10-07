@@ -1,0 +1,31 @@
+1
+00:00:00,550 --> 00:00:02,193
+Small tasks piling up?
+
+2
+00:00:05,450 --> 00:00:09,110
+Meet DoKit. Your everyday browser toolkit.
+
+3
+00:00:10,450 --> 00:00:11,722
+Build invoices,
+
+4
+00:00:15,100 --> 00:00:16,446
+compress images,
+
+5
+00:00:19,000 --> 00:00:22,550
+and create QR codes. All in one place.
+
+6
+00:00:23,450 --> 00:00:27,122
+Forty-one free tools. No account required.
+
+7
+00:00:29,450 --> 00:00:32,528
+Your everyday tasks, together in one toolkit.
+
+8
+00:00:35,350 --> 00:00:37,800
+DoKit. Coming soon.

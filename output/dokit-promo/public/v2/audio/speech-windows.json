@@ -1,0 +1,50 @@
+[
+  {
+    "name": "hook",
+    "startSeconds": 0.2,
+    "endSeconds": 3.6759166666666667,
+    "timeFit": 1.0
+  },
+  {
+    "name": "meet",
+    "startSeconds": 4.25,
+    "endSeconds": 8.690416666666668,
+    "timeFit": 1.042434
+  },
+  {
+    "name": "mobile",
+    "startSeconds": 9.35,
+    "endSeconds": 14.640895833333332,
+    "timeFit": 1.099654
+  },
+  {
+    "name": "documents",
+    "startSeconds": 15.4,
+    "endSeconds": 21.290958333333336,
+    "timeFit": 1.0
+  },
+  {
+    "name": "regex",
+    "startSeconds": 22.35,
+    "endSeconds": 26.021541666666668,
+    "timeFit": 1.0
+  },
+  {
+    "name": "invoice",
+    "startSeconds": 28.35,
+    "endSeconds": 31.83954166666667,
+    "timeFit": 1.0
+  },
+  {
+    "name": "benefit",
+    "startSeconds": 34.25,
+    "endSeconds": 37.692458333333335,
+    "timeFit": 1.327005
+  },
+  {
+    "name": "outro",
+    "startSeconds": 38.25,
+    "endSeconds": 41.79045833333333,
+    "timeFit": 1.046901
+  }
+]

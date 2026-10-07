@@ -1,0 +1,915 @@
+<!doctype html>
+<!--
+  THROWAWAY UI PROTOTYPE — DoKit landing page, 2026-10-03.
+  Question: should DoKit lead with a tool workbench, an editorial story, or a search launcher?
+  Three structurally different variants on this standalone file, switchable via ?variant=A|B|C.
+  User requested standalone HTML: no Next.js route, build changes, or external dependencies.
+  Open this file directly. Catalog snapshot: lib/tools.ts and lib/kits.ts, 41 tools / 5 kits.
+  All demo state stays in memory. Only the variant is stored in the URL.
+  This opt-in artifact is colocated with app/page.tsx and never imported by the production app.
+  Direction A is preferred. Category cards follow its hero and link to separate
+  category pages via ?variant=A&category=freelance-business (or another group slug).
+  Categories use the five existing kits and their exact tool membership.
+  The landing page has no search or individual tool list. Category URLs support reload/back.
+  This file remains a standalone prototype for refining that direction.
+-->
+<html lang="en" data-variant="A">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <meta name="description" content="A standalone, three-direction prototype of the DoKit landing page.">
+  <title>DoKit — Landing page prototype</title>
+  <style>
+    :root { --ink:#eaf6ef; --muted:#a3baad; --bg:#092c23; --surface:#10372c; --border:#285144; --mint:#bcf3b5; --green:#085041; --sans:"Segoe UI",Arial,sans-serif; --mono:Consolas,"Courier New",monospace; }
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; scroll-padding-top:26px; }
+    body { margin:0; background:var(--bg); color:var(--ink); font-family:var(--sans); font-size:14px; -webkit-font-smoothing:antialiased; }
+    button,input,textarea,select { font:inherit; }
+    button,a,input,textarea { -webkit-tap-highlight-color:transparent; }
+    button { color:inherit; cursor:pointer; }
+    button { border:0; background:none; }
+    a { color:inherit; text-decoration:none; }
+    button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible { outline:3px solid #4faf82; outline-offset:5px; }
+    button:disabled { opacity:.5; cursor:default; }
+    ::selection { color:#092c23; background:#bcf3b5; }
+    [hidden] { display:none !important; }
+    h1,h2,h3,p { margin:0; }
+    h1,h2,h3 { text-wrap:balance; }
+    h1 { font-size:clamp(52px,6.15vw,88px); line-height:1.02; font-weight:650; letter-spacing:-.062em; }
+    h2 { font-size:32px; line-height:1.18; letter-spacing:-.045em; font-weight:600; }
+    svg.icon { height:20px; width:20px; flex-shrink:0; fill:none; stroke:currentColor; stroke-width:1.65; stroke-linecap:round; stroke-linejoin:round; }
+    .wrap { width:min(1180px,calc(100% - 100px)); margin-inline:auto; }
+    .skip-link { position:fixed; z-index:100; top:8px; left:8px; padding:12px; background:#fff; color:#085041; transform:translateY(-160%); }
+    .skip-link:focus { transform:translateY(0); }
+    .site-nav { height:94px; display:flex; align-items:center; justify-content:space-between; gap:24px; border-bottom:1px solid var(--border); }
+    .brand { display:inline-flex; align-items:center; gap:10px; font-size:27px; letter-spacing:-1.1px; font-weight:700; }
+    .brand-mark { width:36px; height:36px; flex-shrink:0; }
+    .nav-middle,.nav-actions { display:flex; align-items:center; gap:31px; }
+    .nav-middle a { color:var(--muted); font-size:13px; }
+    .nav-middle a:hover { color:var(--ink); }
+    .nav-free { color:var(--muted); font-size:12px; }
+    .nav-button { display:flex; align-items:center; gap:15px; min-height:42px; padding:0 18px; border:1px solid var(--border); border-radius:8px; font-size:12px; font-weight:600; transition:background .18s; }
+    .nav-button:hover { background:var(--surface); }
+    .eyebrow { display:flex; align-items:center; gap:9px; font:11px var(--mono); letter-spacing:.13em; text-transform:uppercase; }
+    .status-dot { width:6px; height:6px; flex-shrink:0; border-radius:50%; background:var(--mint); box-shadow:0 0 0 4px #bcf3b511; }
+    .muted { color:var(--muted); }
+    .hero-copy { color:var(--muted); line-height:1.75; font-size:16px; max-width:370px; }
+    .button-primary,.button-secondary { display:inline-flex; align-items:center; justify-content:center; gap:23px; min-height:49px; padding:0 23px; border-radius:8px; font-weight:600; font-size:13px; transition:transform .18s,background .18s; }
+    .button-primary { background:var(--mint); color:#143c29; }
+    .button-primary:hover { background:#d5ffd0; transform:translateY(-2px); }
+    .button-secondary { padding-inline:12px; border:1px solid transparent; }
+    .button-secondary:hover { border-color:var(--border); }
+    .actions { display:flex; align-items:center; flex-wrap:wrap; gap:12px; }
+    .quiet-link { display:flex; align-items:center; gap:13px; color:var(--muted); font-size:12px; min-height:44px; }
+    .quiet-link:hover { color:var(--ink); }
+    .section-heading { display:flex; justify-content:space-between; align-items:end; gap:24px; }
+    .section-heading p { color:var(--muted); margin-top:9px; line-height:1.6; }
+    .section-heading .eyebrow { margin-bottom:13px; color:var(--muted); }
+    .section-heading h2 { font-size:29px; }
+    .search-wrap { position:relative; display:flex; align-items:center; }
+    .search-wrap .icon { position:absolute; left:17px; pointer-events:none; color:var(--muted); }
+    .search-input { min-height:49px; width:100%; padding:12px 16px 12px 48px; color:var(--ink); border:1px solid var(--border); border-radius:9px; background:var(--surface); outline-offset:2px; }
+    .search-input::placeholder { color:var(--muted); opacity:.8; }
+    .search-wrap kbd { position:absolute; right:16px; border:1px solid var(--border); border-radius:4px; padding:3px 6px; font:10px var(--mono); color:var(--muted); }
+    .filter-line { display:flex; align-items:center; justify-content:space-between; gap:24px; margin:24px 0 20px; }
+    .filter-chips { display:flex; flex-wrap:wrap; gap:7px; }
+    .filter-chip { min-height:35px; padding:7px 13px; color:var(--muted); border:1px solid var(--border); border-radius:6px; font-size:11px; }
+    .filter-chip:hover { color:var(--ink); border-color:var(--muted); }
+    .filter-chip[aria-pressed="true"] { color:var(--mint); background:#bcf3b510; border-color:#bcf3b56b; }
+    .catalog-count { color:var(--muted); font:10px var(--mono); white-space:nowrap; }
+    .tool-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:13px; }
+    .tool-card { position:relative; display:flex; flex-direction:column; align-items:start; text-align:left; padding:22px; min-height:193px; background:var(--surface); border:1px solid var(--border); border-radius:11px; transition:background .2s,transform .2s,border-color .2s; }
+    .tool-card:hover { transform:translateY(-3px); border-color:#61947c; background:#154332; }
+    .tool-icon { display:inline-flex; align-items:center; justify-content:center; width:38px; height:38px; border-radius:8px; border:1px solid var(--border); background:#163f32; color:var(--mint); margin-bottom:17px; }
+    .tool-card h3 { font-size:14px; font-weight:600; letter-spacing:-.2px; }
+    .tool-card p { color:var(--muted); font-size:11px; line-height:1.65; margin-top:7px; padding-right:4px; }
+    .tool-card .card-arrow { position:absolute; right:20px; top:27px; color:var(--muted); width:17px; }
+    .tool-meta { display:flex; align-items:center; gap:7px; color:var(--muted); font:9px var(--mono); margin-top:auto; padding-top:16px; }
+    .tool-meta .dot { height:4px; width:4px; border-radius:50%; background:#77b798; }
+    .tool-meta .dot.online { background:#cda761; }
+    .empty-state { grid-column:1/-1; padding:48px; text-align:center; color:var(--muted); border:1px dashed var(--border); border-radius:10px; line-height:1.8; }
+    .catalog-more { display:flex; justify-content:center; margin-top:22px; }
+    .catalog-more button { color:var(--muted); border:1px solid var(--border); padding:12px 24px; border-radius:7px; }
+    .catalog-more button:hover { background:var(--surface); }
+    .catalog-section { scroll-margin-top:30px; }
+    .site-footer { display:flex; align-items:center; justify-content:space-between; gap:20px; border-top:1px solid var(--border); margin-top:65px; padding:25px 0 110px; }
+    .site-footer .brand { font-size:19px; }
+    .site-footer .brand-mark { width:25px; height:25px; }
+    .site-footer p { color:var(--muted); font-size:11px; }
+    .footer-links { display:flex; align-items:center; gap:20px; color:var(--muted); font-size:11px; }
+
+    /* A — Workbench. Split hero, tangible product preview, utility cards. */
+    .workbench-hero { display:grid; grid-template-columns:1fr 1fr; gap:70px; padding:66px 0 55px; align-items:center; }
+    .workbench-hero .eyebrow { color:#cce7d4; font-size:10px; letter-spacing:.1em; }
+    .workbench-hero h1 { margin-top:27px; }
+    .workbench-hero h1 span { color:var(--mint); }
+    .workbench-hero .hero-copy { margin-top:23px; }
+    .workbench-hero .actions { margin-top:29px; }
+    .hero-note { display:flex; align-items:center; gap:8px; margin-top:21px; color:var(--muted); font-size:10px; }
+    .hero-note .icon { width:13px; height:13px; }
+    .workbench-visual { position:relative; padding:36px 0 36px 0; min-width:0; }
+    .visual-grid { position:absolute; inset:0 -20px; opacity:.2; background-image:linear-gradient(#497460 1px,transparent 1px),linear-gradient(90deg,#497460 1px,transparent 1px); background-size:36px 36px; mask-image:radial-gradient(ellipse,#000 38%,transparent 72%); }
+    .demo-window { position:relative; color:#243f34; background:#f7faf5; border:1px solid #93b8a0; border-radius:12px; overflow:hidden; box-shadow:0 25px 50px #00160d66; transform:rotate(-2deg); }
+    .window-top { height:41px; display:flex; align-items:center; padding:0 15px; border-bottom:1px solid #dce5dc; background:#eef3ed; }
+    .window-dots { display:flex; gap:5px; }
+    .window-dots i { display:block; width:6px; height:6px; border-radius:50%; background:#bbcabf; }
+    .window-top p { margin:auto; color:#6a8072; font:9px var(--mono); }
+    .window-top .icon { height:12px; width:12px; color:#7b9283; }
+    .window-body { padding:25px 24px 22px; }
+    .window-title { display:flex; align-items:center; gap:9px; font-size:13px; font-weight:650; }
+    .window-title .icon { width:18px; color:#085041; }
+    .window-sub { margin-top:6px; color:#77887b; font-size:10px; }
+    .demo-columns { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:20px; }
+    .demo-columns .demo-label { color:#758779; font:8px var(--mono); display:flex; justify-content:space-between; margin-bottom:8px; text-transform:uppercase; letter-spacing:.08em; }
+    .demo-code { padding:14px 11px; border:1px solid #dce7dc; border-radius:6px; font:10px/2.25 var(--mono); min-height:130px; background:#fff; }
+    .demo-code span { display:block; white-space:nowrap; }
+    .demo-code .duplicate { color:#a7854a; background:#f8efda; border-radius:2px; }
+    .demo-code.output { background:#edf5e9; border-color:#bed5b3; color:#276947; }
+    .demo-options { display:flex; align-items:center; flex-wrap:wrap; gap:12px; color:#5b7663; font-size:9px; margin-top:16px; }
+    .demo-options span { display:flex; align-items:center; gap:4px; }
+    .demo-options .icon { width:12px; height:12px; }
+    .demo-bottom { display:flex; justify-content:space-between; align-items:center; margin-top:17px; }
+    .demo-bottom p { font:8px var(--mono); color:#638773; }
+    .demo-bottom button { display:flex; align-items:center; gap:12px; padding:10px 13px; color:#f3f9ef; background:#085041; border-radius:5px; font-size:9px; }
+    .demo-bottom button .icon { width:13px; height:13px; }
+    .floating-check { position:absolute; right:-22px; bottom:8px; display:flex; align-items:center; gap:10px; padding:13px 18px; color:#133c29; background:#c0efb4; border:1px solid #a4d49b; border-radius:9px; box-shadow:0 8px 30px #00160d33; transform:rotate(3deg); }
+    .floating-check .icon { width:27px; height:27px; }
+    .floating-check strong { display:block; font-size:11px; }
+    .floating-check small { display:block; font-size:9px; margin-top:3px; color:#456747; }
+    .visual-caption { position:absolute; top:2px; left:28px; color:#a4baab; font:9px var(--mono); transform:rotate(-2deg); }
+    .category-section { padding:24px 0 44px; scroll-margin-top:30px; }
+    .category-section .section-heading { margin-bottom:24px; }
+    .category-grid { display:flex; flex-wrap:nowrap; gap:10px; overflow-x:auto; padding:8px; margin:-8px; scroll-snap-type:x proximity; scroll-padding-inline:8px; overscroll-behavior-x:contain; scrollbar-width:thin; scrollbar-color:var(--border) transparent; }
+    .category-card { position:relative; display:flex; flex:1 0 136px; flex-direction:column; align-items:start; text-align:left; min-height:154px; padding:14px; background:var(--surface); border:1px solid var(--border); border-radius:9px; scroll-snap-align:start; transition:background .2s,transform .2s,border-color .2s; }
+    .category-card:hover { transform:translateY(-3px); border-color:#61947c; background:#154332; }
+    .category-card .tool-icon { width:28px; height:28px; margin-bottom:10px; border-radius:6px; }
+    .category-card .tool-icon .icon { width:16px; height:16px; }
+    .category-card .card-arrow { position:absolute; top:20px; right:14px; width:13px; color:var(--muted); }
+    .category-name { font-size:13px; line-height:1.3; font-weight:600; letter-spacing:-.15px; }
+    .category-description { color:var(--muted); font-size:10px; line-height:1.5; margin-top:6px; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
+    .category-count { color:var(--mint); font:9px var(--mono); margin-top:auto; padding-top:12px; }
+    .trust-line { display:flex; align-items:center; justify-content:space-between; gap:20px; border-block:1px solid var(--border); padding:20px 0; }
+    .trust-line > p { color:var(--muted); font-size:11px; }
+    .trust-items { display:flex; gap:36px; }
+    .trust-items span { display:flex; align-items:center; gap:9px; font-size:11px; }
+    .trust-items .icon { width:15px; height:15px; color:var(--mint); }
+    .category-page-header { padding:35px 0 40px; }
+    .category-back { display:inline-flex; align-items:center; gap:8px; color:var(--muted); min-height:40px; font-size:12px; }
+    .category-back:hover { color:var(--mint); }
+    .category-back .icon { width:16px; height:16px; }
+    .category-page-title { display:flex; align-items:start; gap:23px; margin-top:31px; }
+    .category-page-title > .tool-icon { width:62px; height:62px; margin:4px 0 0; border-radius:13px; }
+    .category-page-title > .tool-icon .icon { width:29px; height:29px; }
+    .category-page-title .eyebrow { color:var(--muted); margin-bottom:14px; }
+    .category-page-title h1 { font-size:clamp(44px,6vw,68px); }
+    .category-page-title p { color:var(--muted); max-width:540px; font-size:15px; line-height:1.75; margin-top:17px; }
+    .category-catalog { padding:25px 0 10px; border-top:1px solid var(--border); }
+    .category-catalog .section-heading { margin-bottom:22px; align-items:center; }
+    .category-catalog .section-heading h2 { font-size:21px; }
+    .workbench-banner { margin-top:66px; border:1px solid var(--border); border-radius:12px; display:flex; align-items:center; justify-content:space-between; padding:30px 35px; background:#11392c; gap:30px; }
+    .workbench-banner h2 { font-size:24px; }
+    .workbench-banner p { color:var(--muted); font-size:12px; margin-top:8px; }
+
+    /* B — Field notes. Editorial type, generous paper, a numbered tool index. */
+    [data-variant="B"] { --ink:#193b2f; --muted:#737d6f; --bg:#f5f3e9; --surface:#eeeee2; --border:#d4d9c9; --mint:#085041; color-scheme:light; }
+    .field-page .site-nav { height:85px; }
+    .field-page .nav-button { background:#085041; color:#f5f3e9; border-color:#085041; border-radius:3px; }
+    .field-page .nav-middle { gap:28px; }
+    .field-page .status-dot { background:#26805a; box-shadow:none; }
+    .field-hero { padding:56px 0 45px; display:grid; grid-template-columns:1.5fr .75fr; gap:55px; align-items:end; }
+    .field-hero .eyebrow { color:#697967; margin-bottom:29px; font-size:10px; }
+    .field-hero h1 { font-family:Georgia,"Times New Roman",serif; font-size:clamp(67px,7.4vw,106px); font-weight:400; letter-spacing:-.055em; line-height:.98; }
+    .field-hero h1 em { color:#085041; font-weight:400; }
+    .field-hero-right { padding-bottom:5px; }
+    .field-hero-right .hero-copy { font-size:14px; line-height:1.8; color:#596f5d; }
+    .field-hero-right .actions { margin-top:24px; }
+    .field-page .button-primary { color:#f5f3e9; background:#085041; border-radius:3px; gap:19px; }
+    .field-page .button-primary:hover { background:#12604d; }
+    .field-page .button-secondary { border-radius:3px; padding:0; font-size:11px; }
+    .field-hero-meta { border-block:1px solid var(--border); display:flex; align-items:center; justify-content:space-between; gap:20px; padding:16px 0; font:10px var(--mono); color:#72816b; }
+    .field-hero-meta strong { color:#255d43; font-weight:400; }
+    .field-middle { display:grid; grid-template-columns:.9fr 1.3fr; gap:68px; padding-top:44px; align-items:start; }
+    .field-showcase { background:#dce6c9; padding:29px; position:relative; min-height:466px; overflow:hidden; }
+    .field-showcase .eyebrow { font-size:9px; color:#657653; }
+    .field-showcase h2 { font:42px/1.05 Georgia,"Times New Roman",serif; letter-spacing:-1.7px; margin:16px 0 23px; }
+    .paper-stack { position:relative; margin:0 12px 0 35px; }
+    .paper-stack::before { content:""; position:absolute; inset:8px -6px -8px 8px; background:#c5d2b0; border:1px solid #bac9a1; transform:rotate(6deg); }
+    .invoice-paper { position:relative; background:#fffcf4; padding:24px; transform:rotate(-5deg); box-shadow:0 8px 15px #61744619; }
+    .invoice-paper .invoice-title { display:flex; align-items:start; justify-content:space-between; font:23px Georgia,serif; }
+    .invoice-paper .invoice-title small { color:#58724e; font:8px var(--mono); padding:5px 6px; background:#e9efdd; }
+    .invoice-paper .paper-client { margin-top:21px; color:#839076; font:8px var(--mono); }
+    .invoice-paper .paper-client strong { display:block; font:11px var(--sans); margin-top:5px; color:#3a5239; }
+    .invoice-items { margin-top:19px; font-size:8px; }
+    .invoice-items p { display:flex; justify-content:space-between; border-bottom:1px solid #e9ebdd; padding:8px 0; }
+    .invoice-items p:last-child { font-weight:700; border:0; font-size:12px; }
+    .paper-footnote { color:#8c967e; font:7px var(--mono); margin-top:10px; }
+    .field-showcase > .quiet-link { margin-top:30px; color:#386344; font-size:11px; justify-content:space-between; }
+    .field-index { min-width:0; }
+    .field-index .section-heading { align-items:center; }
+    .field-index h2 { font:24px Georgia,serif; letter-spacing:-.7px; }
+    .field-index .search-wrap { width:210px; }
+    .field-page .search-input { background:transparent; border-radius:3px; min-height:41px; font-size:11px; }
+    .field-page .filter-line { margin:20px 0 8px; }
+    .field-page .filter-chips { gap:3px; }
+    .field-page .filter-chip { font-size:10px; padding:5px 8px; min-height:31px; border:0; border-radius:2px; }
+    .field-page .filter-chip[aria-pressed="true"] { background:#e0e7d1; color:#28553b; }
+    .tool-index { border-top:1px solid #bdc7b2; }
+    .tool-index-row { width:100%; min-height:66px; display:flex; align-items:center; text-align:left; gap:15px; border-bottom:1px solid var(--border); padding:13px 4px; }
+    .tool-index-row:hover { background:#e9ebdd; }
+    .index-number { color:#809078; font:9px var(--mono); min-width:21px; }
+    .index-tool-name { flex:1; min-width:0; }
+    .index-tool-name strong { display:block; font-size:13px; font-weight:500; }
+    .index-tool-name small { display:block; color:#7a8972; font-size:10px; margin-top:4px; line-height:1.45; }
+    .index-category { color:#76896e; font:8px var(--mono); min-width:57px; text-align:right; }
+    .tool-index-row .icon { width:15px; height:15px; color:#517249; }
+    .field-page .catalog-more { justify-content:space-between; margin-top:16px; align-items:center; }
+    .field-page .catalog-more button { border:0; color:#2a6647; padding:7px 0; font-size:11px; }
+    .field-page .catalog-count { font-size:9px; }
+    .field-kits { margin-top:52px; padding:26px 0; display:grid; grid-template-columns:1fr 3fr; gap:35px; border-block:1px solid var(--border); }
+    .field-kits h2 { font:23px/1.25 Georgia,serif; letter-spacing:-.5px; }
+    .field-kit-links { display:flex; flex-wrap:wrap; gap:10px 24px; align-content:center; }
+    .field-kit-links button { display:flex; align-items:center; gap:10px; min-height:36px; font-size:12px; }
+    .field-kit-links button span { font:9px var(--mono); color:#849478; }
+    .field-kit-links button:hover { text-decoration:underline; }
+    .field-bottom { padding-top:52px; display:flex; align-items:center; justify-content:space-between; gap:50px; }
+    .field-bottom h2 { font:34px Georgia,serif; letter-spacing:-1px; }
+    .field-bottom p { max-width:380px; font-size:12px; line-height:1.8; color:var(--muted); }
+    .field-page .site-footer { margin-top:44px; }
+
+    /* C — Launchpad. App shell, central command search, kits before the catalog. */
+    [data-variant="C"] { --ink:#ecf2e9; --muted:#95a293; --bg:#151a17; --surface:#1c231e; --border:#303b32; --mint:#c6eb8f; color-scheme:dark; }
+    .launch-shell { display:grid; grid-template-columns:223px minmax(0,1fr); min-height:100vh; }
+    .launch-sidebar { display:flex; flex-direction:column; gap:31px; border-right:1px solid var(--border); padding:31px 21px; position:sticky; top:0; height:100vh; background:#111713; }
+    .launch-sidebar .brand { font-size:24px; margin:0 8px; }
+    .launch-sidebar .brand-mark { width:32px; height:32px; }
+    .sidebar-label { display:block; color:#677d6b; font:9px var(--mono); text-transform:uppercase; letter-spacing:.1em; padding:0 10px; margin-bottom:12px; }
+    .sidebar-item { display:flex; align-items:center; width:100%; gap:10px; min-height:44px; border-radius:7px; padding:10px; color:#95a293; text-align:left; font-size:11px; }
+    .sidebar-item strong { font-weight:400; flex:1; }
+    .sidebar-item small { font:9px var(--mono); color:#6e846f; }
+    .sidebar-item .icon { height:16px; width:16px; }
+    .sidebar-item:hover,.sidebar-item.active { color:var(--mint); background:#223024; }
+    .sidebar-item.active small { color:#abc882; }
+    .sidebar-kit { font-size:10px; line-height:1.4; }
+    .sidebar-kit .kit-dot { width:5px; height:5px; border:1px solid #6e846f; border-radius:50%; flex-shrink:0; margin-left:4px; }
+    .sidebar-bottom { margin-top:auto; border-top:1px solid var(--border); padding-top:18px; }
+    .sidebar-bottom p { color:#6f8271; font:9px/1.8 var(--mono); padding:0 10px; }
+    .sidebar-bottom p span { color:#b3d695; }
+    .launch-main { min-width:0; padding:0 51px; max-width:1280px; width:100%; margin-inline:auto; }
+    .launch-top { height:82px; display:flex; align-items:center; justify-content:space-between; border-bottom:1px solid var(--border); }
+    .launch-top .breadcrumb { display:flex; align-items:center; gap:11px; font-size:11px; color:#687e6d; }
+    .launch-top .breadcrumb strong { color:#bec9bb; font-weight:400; }
+    .launch-top .breadcrumb .icon { height:12px; width:12px; }
+    .launch-top .ready-label { display:flex; align-items:center; gap:7px; font:9px var(--mono); color:#97ab8c; }
+    .launch-top .mobile-brand { display:none; }
+    .launch-hero { margin:auto; max-width:660px; text-align:center; padding:59px 0 41px; }
+    .launch-hero .eyebrow { justify-content:center; color:#9ca992; font-size:9px; letter-spacing:.15em; }
+    .launch-hero h1 { font-size:clamp(46px,5vw,66px); font-weight:500; letter-spacing:-.055em; line-height:1.08; margin-top:23px; }
+    .launch-hero h1 span { color:var(--mint); }
+    .launch-hero .hero-copy { max-width:none; font-size:12px; margin-top:16px; }
+    .launcher-search { margin-top:27px; }
+    .launcher-search .search-input { height:58px; background:#202a21; border-color:#4a5c40; border-radius:11px; padding-left:51px; padding-right:84px; font-size:13px; box-shadow:0 0 0 5px #c6eb8f04; }
+    .launcher-search .icon { color:#a7bc93; }
+    .launcher-search kbd { color:#a0b78e; }
+    .search-suggestions { display:flex; align-items:center; justify-content:center; flex-wrap:wrap; gap:5px 12px; margin-top:14px; font-size:10px; color:#6f856d; }
+    .search-suggestions button { color:#9cac91; min-height:28px; padding:3px 7px; border-bottom:1px solid #35452f; }
+    .search-suggestions button:hover { color:var(--mint); }
+    .launch-kits { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; margin-top:17px; }
+    .launch-kit-card { display:flex; gap:14px; padding:20px; text-align:left; background:#20291f; border:1px solid #34422e; border-radius:10px; }
+    .launch-kit-card:hover { border-color:#8ca968; }
+    .launch-kit-card .icon { color:#c0d69b; width:22px; height:22px; margin-top:2px; }
+    .launch-kit-card span { flex:1; min-width:0; }
+    .launch-kit-card strong { display:block; font-size:12px; font-weight:500; }
+    .launch-kit-card small { color:#879878; display:block; font-size:10px; margin-top:6px; }
+    .launch-kit-card .card-arrow { width:13px; height:13px; color:#869874; }
+    .launch-main .section-heading h2 { font-size:17px; letter-spacing:-.4px; }
+    .launch-catalog { margin-top:36px; }
+    .launch-catalog .filter-line { margin-top:14px; margin-bottom:17px; gap:12px; }
+    .launch-catalog .filter-chip { min-height:29px; padding:5px 9px; font-size:9px; }
+    .launch-catalog .tool-grid { grid-template-columns:repeat(3,minmax(0,1fr)); gap:11px; }
+    .launch-catalog .tool-card { min-height:160px; padding:19px; background:#1b231d; border-color:#303d31; }
+    .launch-catalog .tool-card:hover { background:#223026; border-color:#58724d; }
+    .launch-catalog .tool-icon { height:31px; width:31px; margin-bottom:14px; background:#273424; border-color:#354831; color:#bcd792; }
+    .launch-catalog .tool-icon .icon { height:17px; width:17px; }
+    .launch-catalog .tool-card h3 { font-size:12px; }
+    .launch-catalog .tool-card p { font-size:10px; margin-top:6px; }
+    .launch-catalog .tool-meta { padding-top:12px; font-size:8px; }
+    .launch-catalog .tool-card .card-arrow { top:24px; right:18px; width:14px; }
+    .launch-empty-recent { margin-top:30px; padding:21px 23px; border:1px dashed #3b4938; border-radius:9px; display:flex; align-items:center; gap:16px; color:#798e78; }
+    .launch-empty-recent .icon { width:20px; height:20px; }
+    .launch-empty-recent strong { display:block; color:#a5b59b; font-size:11px; font-weight:500; }
+    .launch-empty-recent p { font-size:10px; margin-top:5px; }
+    .launch-main .site-footer { margin-top:30px; padding-bottom:108px; }
+
+    /* Prototype controls are deliberately distinct from every direction. */
+    .prototype-bar { position:fixed; bottom:18px; left:50%; transform:translateX(-50%); z-index:70; display:flex; align-items:center; gap:8px; padding:7px; color:#edf4ee; background:#18231f; border:1px solid #577366; border-radius:14px; box-shadow:0 8px 30px #0005; font-family:var(--sans); }
+    .prototype-arrow { display:grid; place-items:center; width:40px; height:40px; border-radius:8px; color:#cce0d1; background:#293b32; flex-shrink:0; }
+    .prototype-arrow:hover { background:#3e5546; }
+    .prototype-arrow .icon { height:17px; width:17px; }
+    .prototype-label { min-width:132px; padding:0 6px; }
+    .prototype-label small { display:block; color:#95b09f; font:8px var(--mono); letter-spacing:.12em; margin-bottom:3px; }
+    .prototype-label strong { display:block; font-size:12px; font-weight:500; white-space:nowrap; }
+    .prototype-tabs { display:flex; padding-left:8px; border-left:1px solid #405a4b; gap:2px; }
+    .prototype-tab { width:31px; height:34px; font:11px var(--mono); color:#8caa97; border-radius:6px; }
+    .prototype-tab[aria-pressed="true"] { background:#d1efbf; color:#183e25; }
+    .prototype-info { width:28px; height:34px; color:#9db5a5; }
+    .prototype-info .icon { height:15px; width:15px; }
+    .prototype-details { position:fixed; z-index:69; bottom:89px; left:50%; transform:translateX(-50%); width:min(430px,calc(100% - 30px)); background:#15221b; border:1px solid #52765d; border-radius:12px; color:#c3d8c8; padding:21px; box-shadow:0 10px 32px #0006; }
+    .prototype-details h2 { font:14px var(--sans); letter-spacing:0; color:#ebf6e7; }
+    .prototype-details p { font-size:11px; line-height:1.7; margin-top:9px; }
+    .prototype-details dl { display:grid; grid-template-columns:78px 1fr; gap:9px 14px; font:10px/1.5 var(--mono); margin:17px 0 0; }
+    .prototype-details dt { color:#8ba893; }
+    .prototype-details dd { margin:0; overflow-wrap:anywhere; }
+    .prototype-details .details-close { position:absolute; right:12px; top:12px; padding:6px; color:#9cbaa5; }
+    .prototype-details .details-close .icon { width:15px; height:15px; }
+    dialog { width:min(660px,calc(100vw - 30px)); max-height:calc(100dvh - 50px); overflow-y:auto; color:#244333; background:#f6f8ee; border:1px solid #bfceb4; border-radius:16px; padding:30px; box-shadow:0 30px 90px #0006; }
+    dialog::backdrop { background:#04130cc9; backdrop-filter:blur(5px); }
+    .dialog-top { display:flex; align-items:start; justify-content:space-between; gap:20px; }
+    .dialog-top .eyebrow { font-size:9px; color:#6f8468; margin-bottom:11px; }
+    .dialog-top h2 { font-size:27px; letter-spacing:-.8px; }
+    .dialog-close { display:grid; place-items:center; width:34px; height:34px; border-radius:8px; background:#e6ebdc; flex-shrink:0; }
+    .dialog-copy { color:#71806a; line-height:1.8; font-size:12px; margin:17px 0; }
+    .dialog-status { display:flex; align-items:center; gap:7px; color:#528552; font:10px/1.7 var(--mono); border-top:1px solid #d6e0cb; padding-top:14px; margin-top:20px; }
+    .dialog-status .icon { width:14px; height:14px; }
+    .cleanup-grid { display:grid; grid-template-columns:1fr 1fr; gap:13px; margin:22px 0 17px; }
+    .cleanup-grid label { font-size:11px; font-weight:600; }
+    .cleanup-grid textarea { display:block; width:100%; min-height:165px; margin-top:8px; padding:14px; font:12px/1.9 var(--mono); color:#304c36; background:#fffdf7; border:1px solid #cedac4; border-radius:8px; resize:vertical; }
+    .cleanup-grid textarea[readonly] { background:#eaf3df; }
+    .cleanup-toggles { display:flex; flex-wrap:wrap; align-items:center; gap:16px; margin-bottom:20px; }
+    .cleanup-toggles label { display:flex; align-items:center; gap:7px; font-size:11px; color:#5a7552; min-height:26px; }
+    .cleanup-toggles input { accent-color:#085041; width:14px; height:14px; }
+    .cleanup-actions { display:flex; justify-content:space-between; align-items:center; gap:20px; }
+    .cleanup-actions .button-primary,.dialog-actions .button-primary { background:#085041; color:#eff8e9; }
+    .cleanup-result { color:#68875b; font:10px/1.6 var(--mono); }
+    .dialog-actions { display:flex; flex-wrap:wrap; gap:12px; align-items:center; margin-top:22px; }
+    .dialog-actions .button-secondary { border:1px solid #c3d0b8; }
+    .invoice-preview { border:1px solid #d9e1d0; background:#fffcf5; padding:26px; margin:22px 0; }
+    .invoice-preview h3 { font:34px Georgia,serif; }
+    .invoice-preview .invoice-items { font-size:12px; margin-top:20px; }
+    .invoice-preview .invoice-items p:last-child { font-size:17px; }
+    .invoice-preview > p { color:#809075; font-size:10px; margin-top:12px; }
+    .about-list { list-style:none; margin:20px 0 0; padding:0; }
+    .about-list li { padding:15px 0; border-top:1px solid #d8e1cf; }
+    .about-list strong { font-size:13px; display:block; }
+    .about-list p { font-size:12px; color:#728368; line-height:1.7; margin-top:5px; }
+
+    @media (min-width:1600px) { h1 { font-size:88px; } .launch-hero h1 { font-size:69px; } }
+    @media (max-width:1120px) {
+      .wrap { width:calc(100% - 64px); }
+      .workbench-hero { gap:42px; }
+      .workbench-hero h1 { font-size:68px; }
+      .nav-free { display:none; }
+      .trust-items { gap:20px; }
+      .tool-card { padding:18px; }
+      .tool-card .card-arrow { right:16px; }
+      .field-middle { gap:35px; }
+      .field-index .section-heading { align-items:start; flex-direction:column; gap:13px; }
+      .field-index .search-wrap { width:100%; }
+      .launch-shell { grid-template-columns:205px minmax(0,1fr); }
+      .launch-main { padding-inline:32px; }
+      .launch-kit-card { gap:10px; padding:15px; }
+      .launch-kit-card > .icon:first-child { display:none; }
+      .launch-catalog .catalog-count { display:none; }
+    }
+    @media (max-width:850px) {
+      .site-nav { height:78px; }
+      .nav-middle { gap:20px; }
+      .workbench-hero { gap:25px; padding:50px 0; }
+      .workbench-hero h1 { font-size:56px; }
+      .workbench-hero .eyebrow { font-size:8px; }
+      .hero-copy { font-size:14px; }
+      .window-body { padding:20px 16px; }
+      .demo-code { font-size:8px; min-height:110px; padding:10px 7px; }
+      .demo-options { font-size:8px; gap:6px; }
+      .floating-check { right:-10px; padding:11px; }
+      .trust-line { align-items:start; flex-direction:column; gap:13px; }
+      .trust-items { gap:25px; }
+      .tool-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+      .field-hero { grid-template-columns:1.25fr 1fr; gap:30px; }
+      .field-hero h1 { font-size:77px; }
+      .field-showcase { padding:24px; }
+      .field-showcase h2 { font-size:35px; }
+      .paper-stack { margin-left:8px; }
+      .field-kits { grid-template-columns:1fr 2fr; gap:25px; }
+      .launch-shell { grid-template-columns:178px minmax(0,1fr); }
+      .launch-sidebar { padding-inline:13px; }
+      .launch-main { padding-inline:25px; }
+      .launch-hero h1 { font-size:49px; }
+      .launch-catalog .tool-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+      .launch-kits { gap:8px; }
+      .launch-kit-card { padding:12px; }
+      .launch-kit-card strong { font-size:10px; }
+      .launch-kit-card .card-arrow { display:none; }
+    }
+    @media (max-width:640px) {
+      .wrap { width:calc(100% - 40px); }
+      .site-nav { height:73px; gap:14px; }
+      .brand { font-size:25px; }
+      .brand-mark { width:31px; height:31px; }
+      .nav-middle { display:none; }
+      .nav-button { padding:0 13px; min-height:40px; gap:10px; font-size:11px; }
+      .nav-button .icon { width:16px; height:16px; }
+      .workbench-hero { grid-template-columns:1fr; gap:19px; padding:41px 0 34px; }
+      .workbench-hero .eyebrow { font-size:9px; }
+      .workbench-hero h1 { font-size:clamp(57px,12vw,77px); margin-top:22px; }
+      .workbench-hero .hero-copy { margin-top:20px; max-width:320px; }
+      .workbench-hero .actions { margin-top:25px; }
+      .workbench-visual { max-width:480px; width:100%; margin:auto; padding:27px 7px 31px; }
+      .visual-caption { top:4px; }
+      .floating-check { right:0; bottom:5px; }
+      .demo-code { font-size:10px; min-height:126px; }
+      .demo-options { font-size:9px; gap:14px; }
+      .window-body { padding:22px 18px; }
+      .category-section { padding:18px 0 32px; }
+      .category-section .section-heading { margin-bottom:20px; }
+      .trust-items { gap:15px; justify-content:space-between; width:100%; flex-wrap:wrap; }
+      .trust-items span { font-size:10px; gap:6px; }
+      .trust-items .icon { width:13px; height:13px; }
+      .section-heading { align-items:start; flex-direction:column; gap:19px; }
+      .section-heading h2 { font-size:27px; }
+      .section-heading p { font-size:12px; }
+      .category-page-header { padding:23px 0 29px; }
+      .category-page-title { gap:14px; margin-top:23px; }
+      .category-page-title > .tool-icon { width:42px; height:42px; margin-top:2px; border-radius:9px; }
+      .category-page-title > .tool-icon .icon { width:22px; height:22px; }
+      .category-page-title .eyebrow { font-size:9px; margin-bottom:11px; }
+      .category-page-title h1 { font-size:40px; }
+      .category-page-title p { font-size:12px; margin-top:12px; }
+      .category-catalog .section-heading { flex-direction:row; gap:12px; }
+      .search-input { font-size:16px; }
+      .filter-line { margin-top:18px; gap:8px; flex-direction:column; align-items:start; }
+      .filter-chip { min-height:37px; font-size:10px; padding:7px 10px; }
+      .catalog-count { font-size:9px; padding-top:3px; }
+      .tool-grid { gap:10px; }
+      .tool-card { padding:17px 14px; min-height:194px; }
+      .tool-card h3 { font-size:13px; }
+      .tool-card p { font-size:10px; }
+      .tool-card .card-arrow { top:22px; right:12px; width:14px; }
+      .tool-icon { width:34px; height:34px; }
+      .tool-meta { font-size:8px; }
+      .workbench-banner { margin-top:40px; padding:24px; align-items:start; flex-direction:column; gap:20px; }
+      .workbench-banner p { line-height:1.7; }
+      .site-footer { margin-top:37px; align-items:start; flex-wrap:wrap; padding-bottom:116px; }
+      .site-footer p { font-size:10px; }
+      .site-footer .footer-links { width:100%; justify-content:space-between; font-size:10px; }
+      .field-page .site-nav { height:73px; }
+      .field-hero { padding:40px 0 29px; grid-template-columns:1fr; gap:26px; }
+      .field-hero h1 { font-size:clamp(77px,17vw,108px); }
+      .field-hero .eyebrow { margin-bottom:24px; font-size:9px; }
+      .field-hero-right .hero-copy { max-width:310px; font-size:14px; }
+      .field-hero-right .actions { gap:20px; }
+      .field-hero-meta { font-size:8px; gap:14px; }
+      .field-hero-meta > span:last-child { display:none; }
+      .field-middle { grid-template-columns:1fr; padding-top:30px; gap:32px; }
+      .field-showcase { min-height:0; padding:26px; }
+      .field-showcase h2 { font-size:39px; }
+      .paper-stack { margin-inline:30px; }
+      .invoice-paper { padding:23px; }
+      .field-showcase > .quiet-link { margin-top:21px; }
+      .field-index .section-heading { flex-direction:row; align-items:center; gap:15px; }
+      .field-index h2 { font-size:22px; }
+      .field-index .search-wrap { width:45%; }
+      .field-page .search-input { font-size:16px; }
+      .field-page .filter-line { flex-direction:row; }
+      .field-page .filter-chip { min-height:36px; font-size:10px; }
+      .tool-index-row { min-height:77px; gap:10px; }
+      .index-tool-name strong { font-size:12px; }
+      .index-category { display:none; }
+      .index-tool-name small { font-size:10px; }
+      .field-kits { margin-top:33px; grid-template-columns:1fr; gap:17px; }
+      .field-kit-links { gap:3px 18px; }
+      .field-kit-links button { min-height:40px; }
+      .field-bottom { align-items:start; flex-direction:column; gap:16px; padding-top:35px; }
+      .field-bottom h2 { font-size:31px; }
+      .launch-shell { display:block; }
+      .launch-sidebar { display:none; }
+      .launch-main { padding-inline:20px; }
+      .launch-top { height:72px; }
+      .launch-top .breadcrumb { display:none; }
+      .launch-top .mobile-brand { display:inline-flex; font-size:24px; }
+      .launch-top .ready-label { font-size:8px; }
+      .launch-hero { padding:42px 0 29px; }
+      .launch-hero h1 { font-size:clamp(41px,9.8vw,60px); margin-top:20px; }
+      .launch-hero .hero-copy { font-size:11px; line-height:1.8; margin:17px auto 0; max-width:290px; }
+      .launcher-search { margin-top:25px; }
+      .launcher-search .search-input { font-size:16px; padding-right:18px; }
+      .launcher-search kbd { display:none; }
+      .launch-kits { grid-template-columns:1fr; gap:9px; margin-top:16px; }
+      .launch-kit-card { padding:18px; gap:14px; }
+      .launch-kit-card > .icon:first-child { display:block; }
+      .launch-kit-card strong { font-size:12px; }
+      .launch-kit-card .card-arrow { display:block; }
+      .launch-catalog { margin-top:29px; }
+      .launch-catalog .section-heading { flex-direction:row; align-items:center; }
+      .launch-catalog .tool-card { padding:17px 14px; min-height:170px; }
+      .launch-catalog .filter-line { margin-block:17px; }
+      .launch-catalog .filter-chip { min-height:36px; font-size:10px; }
+      .launch-empty-recent { padding:20px 17px; }
+      .launch-main .site-footer { padding-bottom:113px; }
+      .prototype-bar { width:calc(100% - 24px); max-width:411px; gap:5px; bottom:max(12px,env(safe-area-inset-bottom)); padding:6px; border-radius:12px; }
+      .prototype-arrow { height:43px; width:38px; }
+      .prototype-label { min-width:0; flex:1; padding-inline:3px; }
+      .prototype-label strong { font-size:11px; }
+      .prototype-label small { font-size:7px; }
+      .prototype-tabs { padding-left:5px; gap:1px; }
+      .prototype-tab { width:27px; height:35px; }
+      .prototype-info { width:24px; }
+      .prototype-details { bottom:80px; }
+      dialog { padding:23px; }
+      .cleanup-grid { grid-template-columns:1fr; }
+      .cleanup-grid textarea { min-height:127px; font-size:16px; }
+      .cleanup-actions { align-items:start; flex-direction:column; gap:13px; }
+      .dialog-top h2 { font-size:24px; }
+    }
+    @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } *,*::before,*::after { transition:none !important; } }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" style="position:absolute;overflow:hidden">
+    <defs>
+      <symbol id="brand" viewBox="304 44 72 72"><rect x="308" y="48" width="64" height="64" rx="14" fill="#085041"/><rect x="318" y="58" width="44" height="44" rx="8" fill="none" stroke="#5dcaa5" stroke-width="2.5"/><path d="M327 66V92H334Q346 92 346 79Q346 66 334 66Z" fill="#9fe1cb"/><rect x="338" y="74" width="7" height="7" rx="1.5" fill="#085041"/><g fill="#1d9e75"><circle cx="355" cy="69" r="3.5"/><circle cx="355" cy="79" r="3.5"/><circle cx="355" cy="89" r="3.5"/></g></symbol>
+      <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol>
+      <symbol id="up-right" viewBox="0 0 24 24"><path d="M7 17 17 7M7 7h10v10"/></symbol>
+      <symbol id="left" viewBox="0 0 24 24"><path d="m14 6-6 6 6 6"/></symbol>
+      <symbol id="right" viewBox="0 0 24 24"><path d="m10 6 6 6-6 6"/></symbol>
+      <symbol id="search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/></symbol>
+      <symbol id="shield" viewBox="0 0 24 24"><path d="m12 3 8 3v6c0 5-8 9-8 9s-8-4-8-9V6l8-3Z"/><path d="m8 12 3 3 5-6"/></symbol>
+      <symbol id="bolt" viewBox="0 0 24 24"><path d="m13 2-9 12h7l-1 8 10-13h-7l1-7Z"/></symbol>
+      <symbol id="check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+      <symbol id="spark" viewBox="0 0 24 24"><path d="m12 3 2.5 6.5L21 12l-6.5 2.5L12 21l-2.5-6.5L3 12l6.5-2.5L12 3Z"/><path d="M20 2v4m-2-2h4"/></symbol>
+      <symbol id="file" viewBox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9l-6-6Zm0 0v6h6M8 13h8M8 17h5"/></symbol>
+      <symbol id="code" viewBox="0 0 24 24"><path d="m7 6-6 6 6 6m10-12 6 6-6 6M14 3l-4 18"/></symbol>
+      <symbol id="image" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8" cy="8" r="1.5"/><path d="m21 15-6-6L3 21"/></symbol>
+      <symbol id="text" viewBox="0 0 24 24"><path d="M4 5h16M4 10h11M4 15h16M4 20h11"/></symbol>
+      <symbol id="grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></symbol>
+      <symbol id="briefcase" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="14" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 12l9 4 9-4M12 12v6"/></symbol>
+      <symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+      <symbol id="lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/></symbol>
+      <symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></symbol>
+      <symbol id="info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7h.01"/></symbol>
+      <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+      <symbol id="home" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10H3V10Zm6 10v-7h6v7"/></symbol>
+    </defs>
+  </svg>
+  <div id="page"></div>
+  <noscript><p style="padding:40px">This standalone prototype needs JavaScript enabled to display its three design directions.</p></noscript>
+
+  <aside class="prototype-details" id="prototype-details" aria-label="Prototype state" hidden>
+    <button class="details-close" data-action="details" aria-label="Close prototype details"><svg class="icon" viewBox="0 0 24 24"><use href="#close"/></svg></button>
+    <h2>What are we exploring?</h2>
+    <p id="direction-description"></p>
+    <dl id="prototype-state"></dl>
+    <p>Standalone visual prototype · catalog captured October 3, 2026. Tool cards open previews; the text-cleanup demo runs locally.</p>
+  </aside>
+  <nav class="prototype-bar" aria-label="Prototype design directions">
+    <button class="prototype-arrow" data-action="previous" aria-label="Previous design direction"><svg class="icon" viewBox="0 0 24 24"><use href="#left"/></svg></button>
+    <div class="prototype-label" aria-live="polite"><small>LANDING PAGE · PROTOTYPE</small><strong id="variant-label">A · Workbench</strong></div>
+    <div class="prototype-tabs"><button class="prototype-tab" data-variant-key="A" aria-label="A: Workbench" aria-pressed="true">A</button><button class="prototype-tab" data-variant-key="B" aria-label="B: Field notes" aria-pressed="false">B</button><button class="prototype-tab" data-variant-key="C" aria-label="C: Launchpad" aria-pressed="false">C</button></div>
+    <button class="prototype-info" data-action="details" aria-label="Show prototype details" aria-expanded="false" aria-controls="prototype-details"><svg class="icon" viewBox="0 0 24 24"><use href="#info"/></svg></button>
+    <button class="prototype-arrow" data-action="next" aria-label="Next design direction"><svg class="icon" viewBox="0 0 24 24"><use href="#right"/></svg></button>
+  </nav>
+  <dialog id="tool-dialog" aria-labelledby="dialog-title"><div id="dialog-content"></div></dialog>
+
+  <script>
+    // Snapshot of the real catalog. No app imports, storage, or network calls.
+    const tools = [
+      { name:"ATS Resume Builder", slug:"ats-resume-builder", category:"Planning", description:"Build ATS-optimised resumes with 7 themes, keyword scoring, and PDF/HTML export" },
+      { name:"Text Pattern Extractor", slug:"text-pattern-extractor", category:"Text", description:"Extract emails, URLs, numbers, dates, and custom regex patterns from any text" },
+      { name:"Data Cleanup Suite", slug:"data-cleanup-suite", category:"Text", description:"Normalize, deduplicate, sort, and reformat messy text lists" },
+      { name:"CSV / Table Builder", slug:"csv-table-builder", category:"Text", description:"Edit tabular data visually; export as CSV, Markdown, JSON, HTML, or SQL" },
+      { name:"Regex Builder", slug:"regex-builder", category:"Developer", description:"Build, test, and debug regular expressions with live match highlighting" },
+      { name:"Structured Communication Builder", slug:"structured-communication-builder", category:"Planning", description:"Generate follow-ups, inquiries, reminders, and cover letters from templates" },
+      { name:"Markdown Editor", slug:"markdown-editor", category:"Text", description:"Full-featured split-pane Markdown editor with live preview and export" },
+      { name:"Proposal Generator", slug:"proposal-generator", category:"Planning", description:"Draft client proposals with scope, timeline, pricing, and next steps" },
+      { name:"API Request Tester", slug:"api-request-tester", category:"Developer", description:"Send CORS-enabled HTTP requests with headers, params, and JSON body from the browser", networkNote:"Requests are sent to the URL you enter and are subject to that server's CORS policy." },
+      { name:"cURL Converter", slug:"curl-converter", category:"Developer", description:"Convert cURL commands to fetch/Axios snippets and vice-versa" },
+      { name:"Timezone Overlap", slug:"timezone-overlap", category:"Planning", description:"Find overlapping meeting windows across two or more time zones" },
+      { name:"Pricing Calculator", slug:"pricing-calculator", category:"Numbers", description:"Break down totals with flat amounts, percentages, and discount layers" },
+      { name:"Quotation Generator", slug:"quotation-generator", category:"Numbers", description:"Build itemized quotes with totals, tax, validity date, and PDF export" },
+      { name:"Invoice Builder", slug:"invoice-builder", category:"Numbers", description:"Create professional invoices with logo, line items, tax, and 6 templates" },
+      { name:"Currency Converter", slug:"currency-converter", category:"Numbers", description:"Convert between 30 currencies using approximate offline reference rates" },
+      { name:"Image Compressor", slug:"image-compressor", category:"Media", description:"Compress images client-side while preserving visual quality" },
+      { name:"Social Post Mockup Builder", slug:"social-post-mockup-builder", category:"Media", description:"Preview social posts with profile UI, stats, comments per platform" },
+      { name:"QR Code Builder", slug:"qr-code-builder", category:"Links", description:"Generate customized QR codes with rich payloads and export options", networkNote:"QR payloads are sent to the third-party QR Server API for rendering." },
+      { name:"Text Extractor", slug:"text-extractor", category:"Text", description:"Extract text from plain-text files and basic selectable PDFs; preview images for transcription" },
+      { name:"Images to PDF", slug:"images-to-pdf", category:"PDF", description:"Arrange images on standard pages and download them as a PDF" },
+      { name:"Nginx Config Generator", slug:"nginx-config-generator", category:"Developer", description:"Build complete Nginx server configs with SSL, proxy, and security headers" },
+      { name:".htaccess Rules Generator", slug:"htaccess-rules-generator", category:"Developer", description:"Create Apache redirect rules from simple toggles and form inputs" },
+      { name:"YouTube Video Inspector", slug:"youtube-video-inspector", category:"Links", description:"Parse YouTube links locally and preview network-hosted thumbnails and embeds", networkNote:"Preview images and embeds are loaded from YouTube." },
+      { name:"JWT Decoder", slug:"jwt-decoder", category:"Developer", description:"Decode JWT header and payload locally in the browser" },
+      { name:"Diagram Builder", slug:"diagram-builder", category:"Developer", description:"Build flowcharts, ERDs, and architecture maps with JSON editing" },
+      { name:"Food Costing Tool", slug:"food-costing-tool", category:"Numbers", description:"Calculate recipe costs, food cost %, and menu pricing" },
+      { name:"Sketch & Wireframe Tool", slug:"sketch-wireframe-tool", category:"Media", description:"Place and edit common wireframe components on a simple canvas" },
+      { name:"FocusFlow", slug:"focusflow", category:"Planning", description:"Pomodoro timer and task manager in one focused workspace" },
+      { name:"Capstone Idea Builder", slug:"capstone-idea-builder", category:"Planning", description:"Generate a structured capstone concept from domain and problem input" },
+      { name:"Bulk Certificate Generator", slug:"bulk-certificate-generator", category:"Planning", description:"Generate professional certificates in bulk from a name list" },
+      { name:"ID Card / Badge Generator", slug:"id-card-badge-generator", category:"Media", description:"Design and bulk-generate ID cards with photo, QR, and custom fields" },
+      { name:"Icon System Builder", slug:"icon-system-builder", category:"Media", description:"Customize a built-in SVG icon set and export SVG or React components" },
+      { name:"System Spec Builder", slug:"system-spec-builder", category:"Developer", description:"Output agent-ready system prompts, Markdown specs, and JSON configs" },
+      { name:"SVG System Builder", slug:"svg-system-builder", category:"Media", description:"Build and export structured SVG icons and logos with live code output" },
+      { name:"UI System Blueprint", slug:"ui-system-blueprint", category:"Planning", description:"Browse 54 UI templates and export AI-ready design rules" },
+      { name:"Color System Toolkit", slug:"color-system-toolkit", category:"Media", description:"Build color palettes, harmonies, gradients, and design tokens" },
+      { name:"Contract & Agreement Builder", slug:"contract-agreement-builder", category:"Planning", description:"Generate dynamic business and personal contracts with live preview" },
+      { name:"Encoder / Decoder", slug:"encoder-decoder", category:"Developer", description:"Encode and decode Base64, URL, HTML, Hex, Binary, and Unicode" },
+      { name:"Password Generator", slug:"password-generator", category:"Developer", description:"Generate strong passwords with customizable length, characters, and entropy scoring" },
+      { name:"Hash Generator", slug:"hash-generator", category:"Developer", description:"Generate SHA-1, SHA-256, SHA-384, and SHA-512 hashes from text input" },
+      { name:"Markdown to PDF Converter", slug:"markdown-to-pdf", category:"PDF", description:"Write or paste Markdown, preview the formatted document, and download it as a PDF" }
+    ];
+    const kits = [
+      { name:"Freelance & Business", short:"Business", slug:"freelance-business", icon:"briefcase", description:"Quotes, invoices, proposals, and client paperwork.", tools:["invoice-builder","quotation-generator","proposal-generator","structured-communication-builder","pricing-calculator","contract-agreement-builder"] },
+      { name:"Certificates & Documents", short:"Documents", slug:"certificates-documents", icon:"file", description:"Create resumes, certificates, badges, and PDFs.", tools:["bulk-certificate-generator","id-card-badge-generator","ats-resume-builder","markdown-to-pdf"] },
+      { name:"Developer Tools", short:"Developer", slug:"developer-tools", icon:"code", description:"Test APIs, build configs, and decode data.", tools:["api-request-tester","curl-converter","regex-builder","jwt-decoder","nginx-config-generator","htaccess-rules-generator","system-spec-builder"] },
+      { name:"Data & Text", short:"Data & text", slug:"data-text", icon:"text", description:"Clean up lists, extract text, and build tables.", tools:["csv-table-builder","data-cleanup-suite","text-pattern-extractor"] },
+      { name:"Media & Assets", short:"Media", slug:"media-assets", icon:"image", description:"Work with images, QR codes, icons, and color.", tools:["image-compressor","qr-code-builder","icon-system-builder","social-post-mockup-builder","svg-system-builder","color-system-toolkit"] }
+    ];
+    const directions = {
+      A:{ name:"Workbench", description:"A product-led landing page. A split hero shows a real task, followed by the five existing groups as category cards. Each opens a separate page containing its curated tools. The landing page has no search or individual tool list; category pages support direct URLs and browser back." },
+      B:{ name:"Field notes", description:"An editorial landing page. Large serif type and a paper invoice introduce a numbered tool index, with kits as a simple reading list." },
+      C:{ name:"Launchpad", description:"An app-like home. A persistent kit sidebar frames a central command search, quick kit shortcuts, and a compact tool catalog." }
+    };
+    const defaults = {
+      A:[],
+      B:["invoice-builder","data-cleanup-suite","image-compressor","regex-builder","ats-resume-builder","markdown-editor"],
+      C:["invoice-builder","image-compressor","data-cleanup-suite","markdown-editor","regex-builder","ats-resume-builder"]
+    };
+    const page = document.getElementById("page");
+    const dialog = document.getElementById("tool-dialog");
+    let variant = "A";
+    let query = "";
+    let kitFilter = "all";
+    let categoryFilter = "all";
+    let expanded = false;
+    let activeTool = "none";
+    let lastFocusedTool = null;
+    const escapeHTML = (value) => String(value).replace(/[&<>"']/g,(character)=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[character]);
+    const icon = (name,className="") => `<svg class="icon ${className}" viewBox="0 0 24 24" aria-hidden="true"><use href="#${name}"/></svg>`;
+    function prototypeURL(category="",anchor="") {
+      const url = new URL(window.location.href);
+      url.searchParams.set("variant","A");
+      if (category) url.searchParams.set("category",category.toLowerCase());
+      else url.searchParams.delete("category");
+      url.hash=anchor;
+      return url.href;
+    }
+    const brand = (extra="") => `<a class="brand ${extra}" href="${variant==="A"?escapeHTML(prototypeURL()):"#main"}" aria-label="DoKit home"><svg class="brand-mark" viewBox="0 0 72 72" aria-hidden="true"><use href="#brand" width="72" height="72"/></svg>DoKit</a>`;
+    const categoryIcon = (category) => ({Planning:"file",Numbers:"briefcase",Text:"text",Developer:"code",Media:"image",Links:"globe",PDF:"file"})[category];
+    const categoryGroups = kits;
+    const categoryCards = () => `<section class="category-section" id="categories" aria-labelledby="category-heading"><div class="section-heading"><div><div class="eyebrow">Browse by category</div><h2 id="category-heading">What needs doing?</h2><p>Pick a category to find your next tool.</p></div></div><div class="category-grid">${categoryGroups.map((group)=>`<a class="category-card" href="${escapeHTML(prototypeURL(group.slug))}" data-category="${group.slug}" aria-label="Browse ${escapeHTML(group.name)}"><span class="tool-icon">${icon(group.icon)}</span>${icon("up-right","card-arrow")}<span class="category-name">${escapeHTML(group.name)}</span><span class="category-description">${group.description}</span><span class="category-count">${group.tools.length} tools</span></a>`).join("")}</div></section>`;
+    const search = (placeholder,extra="",shortcut=false) => `<div class="search-wrap ${extra}">${icon("search")}<input class="search-input" type="search" autocomplete="off" aria-label="Search DoKit tools" placeholder="${placeholder}" value="${escapeHTML(query)}" data-search>${shortcut?"<kbd>Ctrl K</kbd>":""}</div>`;
+    const filters = () => `<div class="filter-line"><div class="filter-chips" aria-label="Filter tools by kit"><button class="filter-chip" data-filter="all" aria-pressed="${kitFilter==="all"}">All tools</button>${kits.map((kit)=>`<button class="filter-chip" data-filter="${kit.slug}" aria-pressed="${kitFilter===kit.slug}">${kit.short}</button>`).join("")}</div><span class="catalog-count" data-result-count></span></div>`;
+    const catalogFooter = () => `<div class="catalog-more"><button data-action="expand">Explore all ${tools.length} tools ${icon("arrow")}</button>${variant==="B"?'<span class="catalog-count" data-result-count></span>':""}</div>`;
+    const footer = () => `<footer class="site-footer">${brand()}<p>A little less busywork. A little more breathing room.</p><div class="footer-links"><button data-action="about">How DoKit works</button><span>© 2026 DoKit</span></div></footer>`;
+    const nav = () => {
+      const toolkitLink = variant==="A"?`href="${escapeHTML(prototypeURL("","categories"))}"`:'href="#catalog" data-browse';
+      return `<header class="site-nav">${brand()}<nav class="nav-middle" aria-label="Main navigation"><a ${toolkitLink}>Tools</a>${variant==="A"?"":'<a href="#kits">The kits</a>'}<button data-action="about" class="muted">Why DoKit</button></nav><div class="nav-actions"><span class="nav-free">Free. No account needed.</span><a class="nav-button" ${toolkitLink}>Open the toolkit ${icon("up-right")}</a></div></header>`;
+    };
+    const demoWindow = () => `<div class="workbench-visual"><div class="visual-grid" aria-hidden="true"></div><span class="visual-caption">a small tool. a surprisingly good feeling.</span><div class="demo-window"><div class="window-top"><div class="window-dots" aria-hidden="true"><i></i><i></i><i></i></div><p>dokit / data-cleanup</p>${icon("lock")}</div><div class="window-body"><div class="window-title">${icon("spark")} Data Cleanup Suite</div><p class="window-sub">Messy list in. Clean list out.</p><div class="demo-columns"><div><p class="demo-label">Your text <span>5 lines</span></p><div class="demo-code"><span>launch checklist</span><span>invoice draft</span><span class="duplicate">launch checklist</span><span>next idea</span><span class="duplicate">invoice draft</span></div></div><div><p class="demo-label">The good stuff <span>3 lines</span></p><div class="demo-code output"><span>launch checklist</span><span>invoice draft</span><span>next idea</span></div></div></div><div class="demo-options"><span>${icon("check")} Trim whitespace</span><span>${icon("check")} Remove duplicates</span></div><div class="demo-bottom"><p>2 duplicates removed. Nice.</p><button data-tool="data-cleanup-suite">Try it yourself ${icon("arrow")}</button></div></div></div><div class="floating-check">${icon("shield")}<span><strong>Your text stays yours.</strong><small>Processed right in your browser.</small></span></div></div>`;
+
+    function VariantA() {
+      return `<div class="wrap workbench-page">${nav()}<main id="main">
+        <section class="workbench-hero"><div><div class="eyebrow"><span class="status-dot"></span>${tools.length} useful tools. Zero hoops.</div><h1>Less busywork.<br><span>More done.</span></h1><p class="hero-copy">For the little jobs between the big ideas. Make an invoice, clean a list, compress an image. Get on with your day.</p><div class="actions"><a class="button-primary" href="#categories">Find your tool ${icon("arrow")}</a><button class="button-secondary" data-tool="data-cleanup-suite">See it in action ${icon("up-right")}</button></div><p class="hero-note">${icon("check")} Free to use. No sign-up. Just get going.</p></div>${demoWindow()}</section>
+        ${categoryCards()}
+        <div class="trust-line"><p>Built for the work you actually do.</p><div class="trust-items"><span>${icon("shield")}Local first</span><span>${icon("bolt")}Open & go</span><span>${icon("grid")}${tools.length} tools · ${categoryGroups.length} categories</span></div></div>
+        <section class="workbench-banner"><div><h2>Your work. Your browser. Your pace.</h2><p>Most tools run on your device. Tools that use the network are clearly marked.</p></div><button class="button-secondary" data-action="about">A closer look ${icon("arrow")}</button></section>
+      </main>${footer()}</div>`;
+    }
+
+    function CategoryPage() {
+      const group = categoryGroups.find((item)=>item.slug===categoryFilter);
+      return `<div class="wrap workbench-page category-page">${nav()}<main id="main">
+        <section class="category-page-header" aria-labelledby="category-page-heading"><a class="category-back" href="${escapeHTML(prototypeURL("","categories"))}">${icon("left")}Back to categories</a><div class="category-page-title"><span class="tool-icon">${icon(group.icon)}</span><div><div class="eyebrow">The DoKit collection</div><h1 id="category-page-heading">${escapeHTML(group.name)}</h1><p>${group.description}</p></div></div></section>
+        <section id="catalog" class="catalog-section category-catalog" aria-labelledby="catalog-heading"><div class="section-heading"><h2 id="catalog-heading">Choose your tool</h2><span class="catalog-count" data-result-count></span></div><div class="tool-grid" id="tool-results" aria-live="polite"></div></section>
+      </main>${footer()}</div>`;
+    }
+
+    const invoicePaper = () => `<div class="invoice-paper"><div class="invoice-title">Invoice <small>DRAFT</small></div><p class="paper-client">PREPARED FOR<strong>Studio North · Sample project</strong></p><div class="invoice-items"><p><span>Brand identity</span><span>$800.00</span></p><p><span>Social templates</span><span>$250.00</span></p><p><span>Total</span><span>$1,050.00</span></p></div><p class="paper-footnote">Less admin. More making.</p></div>`;
+    function VariantB() {
+      return `<div class="wrap field-page">${nav()}<main id="main"><section class="field-hero"><div><div class="eyebrow"><span class="status-dot"></span>The everyday utility collection</div><h1>Big ideas.<br><em>Small tools.</em></h1></div><div class="field-hero-right"><p class="hero-copy">A thoughtful little collection for all the things that need doing. ${tools.length} tools for writing, building, creating, and getting paid.</p><div class="actions"><a class="button-primary" href="#catalog" data-browse>Browse the collection ${icon("arrow")}</a></div><p class="hero-note">Free to use. No account required.</p></div></section><div class="field-hero-meta"><span><strong>01—${tools.length}</strong> &nbsp; THE TOOL COLLECTION</span><span>LOCAL FIRST · BROWSER NATIVE</span><span>OPEN A TOOL. GET ON WITH IT.</span></div><div class="field-middle"><section class="field-showcase" aria-label="Invoice Builder preview"><div class="eyebrow">Less admin, more making</div><h2>From side project<br>to paid project.</h2><div class="paper-stack">${invoicePaper()}</div><button class="quiet-link" data-tool="invoice-builder">Meet the Invoice Builder ${icon("up-right")}</button></section><section class="catalog-section field-index" id="catalog" aria-labelledby="catalog-heading"><div class="section-heading"><h2 id="catalog-heading">What needs doing?</h2>${search("Search…")}</div>${filters()}<div class="tool-index" id="tool-results" aria-live="polite"></div>${catalogFooter()}</section></div><section class="field-kits" id="kits"><h2>Good things<br>come in kits.</h2><div class="field-kit-links">${kits.map((kit,index)=>`<button data-kit="${kit.slug}"><span>0${index+1}</span>${kit.name} ${icon("up-right")}</button>`).join("")}</div></section><section class="field-bottom"><h2>Less tab juggling.<br>More room to think.</h2><p>One place for the little jobs that interrupt your flow. Most tools process on your device, with network use clearly marked. Open what you need, and keep moving.</p></section></main>${footer()}</div>`;
+    }
+
+    function VariantC() {
+      const sidebarKits = kits.map((kit)=>`<button class="sidebar-item sidebar-kit" data-kit="${kit.slug}"><span class="kit-dot"></span><strong>${kit.name}</strong><small>${kit.tools.length}</small></button>`).join("");
+      return `<div class="launch-shell"><aside class="launch-sidebar" aria-label="Toolkit navigation">${brand()}<nav><span class="sidebar-label">Your workspace</span><a class="sidebar-item active" href="#main">${icon("home")}<strong>Home</strong></a><button class="sidebar-item" data-action="browse">${icon("grid")}<strong>All tools</strong><small>${tools.length}</small></button></nav><nav id="kits" aria-label="Kits"><span class="sidebar-label">The kits</span>${sidebarKits}</nav><div class="sidebar-bottom"><p><span>●</span> &nbsp; Local first, always clear.<br>${tools.length} tools. No sign-up.</p><button class="sidebar-item" data-action="about">${icon("info")}How DoKit works</button></div></aside><div class="launch-main"><header class="launch-top">${brand("mobile-brand")}<div class="breadcrumb">Workspace ${icon("right")} <strong>Home</strong></div><span class="ready-label"><span class="status-dot"></span>Ready when you are</span></header><main id="main"><section class="launch-hero"><div class="eyebrow">A little help for a lot of things</div><h1>What are we<br><span>getting done today?</span></h1><p class="hero-copy">${tools.length} focused tools, one quiet workspace. Find what you need and get straight to it.</p>${search("Search tools, tasks, or ideas…","launcher-search",true)}<div class="search-suggestions">Try:<button data-query="invoice">make an invoice</button><button data-query="image">work with images</button><button data-query="text">clean up text</button></div></section><section aria-labelledby="kit-heading"><div class="section-heading"><h2 id="kit-heading">Find your starting point</h2><span class="catalog-count">CURATED KITS</span></div><div class="launch-kits">${[kits[0],kits[2],kits[4]].map((kit)=>`<button class="launch-kit-card" data-kit="${kit.slug}">${icon(kit.icon)}<span><strong>${kit.name}</strong><small>${kit.tools.length} tools, ready to go</small></span>${icon("up-right","card-arrow")}</button>`).join("")}</div></section><section class="catalog-section launch-catalog" id="catalog" aria-labelledby="catalog-heading"><div class="section-heading"><h2 id="catalog-heading">A few useful starting points</h2><span class="catalog-count">NO ACCOUNT NEEDED</span></div>${filters()}<div class="tool-grid" id="tool-results" aria-live="polite"></div>${catalogFooter()}</section><section class="launch-empty-recent" aria-label="Recently used tools">${icon("clock")}<div><strong>Your next visit starts here.</strong><p>In DoKit, tools you open appear here for a quick return.</p></div></section></main>${footer()}</div></div>`;
+    }
+
+    const catalogIsVisible = () => variant!=="A" || categoryFilter!=="all";
+
+    function matchingTools() {
+      if (!catalogIsVisible()) return [];
+      if (variant==="A") {
+        const group = categoryGroups.find((item)=>item.slug===categoryFilter);
+        return group.tools.map((slug)=>tools.find((tool)=>tool.slug===slug));
+      }
+      let matches = tools;
+      const kit = kits.find((item)=>item.slug===kitFilter);
+      if (kit) matches = matches.filter((tool)=>kit.tools.includes(tool.slug));
+      if (categoryFilter!=="all") matches = matches.filter((tool)=>tool.category===categoryFilter);
+      const normalized = query.trim().toLowerCase();
+      if (normalized) matches = matches.filter((tool)=>`${tool.name} ${tool.description} ${tool.category}`.toLowerCase().includes(normalized));
+      if (!normalized && !kit && categoryFilter==="all" && !expanded) return defaults[variant].map((slug)=>tools.find((tool)=>tool.slug===slug));
+      return matches;
+    }
+
+    function renderCatalog() {
+      const matches = matchingTools();
+      const filtered = Boolean(query.trim() || kitFilter!=="all" || categoryFilter!=="all");
+      const visible = catalogIsVisible();
+      const container = document.getElementById("tool-results");
+      if (!container) { updateState(); return; }
+      container.hidden = !visible;
+      const filterLine = document.querySelector(".catalog-section .filter-line");
+      if (filterLine) filterLine.hidden = !visible;
+      if (!visible) {
+        container.innerHTML = "";
+      } else if (!matches.length) {
+        container.innerHTML = `<div class="empty-state">No tools match “${escapeHTML(query)}”.<br>Try a different search or another ${variant==="A"?"category":"kit"}.</div>`;
+      } else if (variant==="B") {
+        container.innerHTML = matches.map((tool,index)=>`<button class="tool-index-row" data-tool="${tool.slug}"><span class="index-number">${String(index+1).padStart(2,"0")}</span><span class="index-tool-name"><strong>${escapeHTML(tool.name)}</strong><small>${escapeHTML(tool.description)}</small></span><span class="index-category">${tool.networkNote?"ONLINE":tool.category.toUpperCase()}</span>${icon("up-right")}</button>`).join("");
+      } else {
+        container.innerHTML = matches.map((tool)=>`<button class="tool-card" data-tool="${tool.slug}"><span class="tool-icon">${icon(categoryIcon(tool.category))}</span>${icon("up-right","card-arrow")}<h3>${escapeHTML(tool.name)}</h3><p>${escapeHTML(tool.description)}</p><span class="tool-meta"><span class="dot ${tool.networkNote?"online":""}"></span>${tool.networkNote?"Uses network":"On your device"}${variant==="A"?"":` &nbsp;·&nbsp; ${tool.category}`}</span></button>`).join("");
+      }
+      document.querySelectorAll("[data-result-count]").forEach((element)=>{ element.textContent = variant==="A"?`${matches.length} tools`:`${matches.length} ${filtered?"matching":"of "+tools.length} ${matches.length===1?"tool":"tools"}`; });
+      document.querySelectorAll("[data-filter]").forEach((button)=>button.setAttribute("aria-pressed",String(button.dataset.filter===kitFilter)));
+      document.querySelectorAll(".sidebar-kit").forEach((button)=>button.classList.toggle("active",button.dataset.kit===kitFilter));
+      const more = document.querySelector('[data-action="expand"]');
+      if (more) {
+        more.hidden = filtered;
+        more.innerHTML = expanded?`Show starting points ${icon("arrow")}`:`Explore all ${tools.length} tools ${icon("arrow")}`;
+      }
+      updateState();
+    }
+
+    function updateState() {
+      document.getElementById("direction-description").textContent = directions[variant].description;
+      const group = variant==="A"?categoryGroups.find((item)=>item.slug===categoryFilter):null;
+      const values = {
+        Direction:`${variant} · ${directions[variant].name}`,
+        Page:variant==="A"?(categoryFilter==="all"?"Landing page":"Category page"):"Landing page",
+        Catalog:`${tools.length} tools / ${kits.length} kits`,
+        Query:query||"(empty)",
+        Kit:kits.find((kit)=>kit.slug===kitFilter)?.name||"All tools",
+        Category:group?.name||categoryFilter,
+        View:!catalogIsVisible()?"Category overview":categoryFilter!=="all"?(group?.name||`${categoryFilter} tools`):query.trim()?"Search results":expanded?"Full catalog":"Starting points",
+        Results:matchingTools().length,
+        Preview:activeTool
+      };
+      document.getElementById("prototype-state").innerHTML = Object.entries(values).map(([key,value])=>`<dt>${key}</dt><dd>${escapeHTML(value)}</dd>`).join("");
+    }
+
+    function renderVariant(key,updateURL=true,categorySlug="all") {
+      variant = Object.hasOwn(directions,key)?key:"A";
+      query=""; kitFilter="all"; expanded=false;
+      categoryFilter=variant==="A" && categoryGroups.some((group)=>group.slug===categorySlug)?categorySlug:"all";
+      if (dialog.open) dialog.close();
+      activeTool="none";
+      document.documentElement.dataset.variant=variant;
+      const group = variant==="A"?categoryGroups.find((item)=>item.slug===categoryFilter):null;
+      document.title=`DoKit — ${group?.name||directions[variant].name} · Landing prototype`;
+      page.innerHTML=variant==="A" && categoryFilter!=="all"?CategoryPage():({A:VariantA,B:VariantB,C:VariantC})[variant]();
+      document.getElementById("variant-label").textContent=`${variant} · ${directions[variant].name}`;
+      document.querySelectorAll("[data-variant-key]").forEach((button)=>button.setAttribute("aria-pressed",String(button.dataset.variantKey===variant)));
+      renderCatalog();
+      if (updateURL) {
+        const url = new URL(window.location.href);
+        url.searchParams.set("variant",variant);
+        url.searchParams.delete("category");
+        url.hash="";
+        window.history.replaceState(null,"",url);
+      }
+      window.scrollTo({top:0,behavior:"instant"});
+    }
+
+    function browseAll() {
+      query=""; kitFilter="all"; categoryFilter="all"; expanded=true;
+      document.querySelector("[data-search]").value="";
+      renderCatalog();
+      document.getElementById("catalog").scrollIntoView({behavior:"smooth"});
+    }
+
+    function selectKit(slug) {
+      kitFilter=slug; categoryFilter="all"; query=""; expanded=true;
+      document.querySelector("[data-search]").value="";
+      renderCatalog();
+      document.getElementById("catalog").scrollIntoView({behavior:"smooth"});
+    }
+
+    const dialogTop = (title,eyebrow) => `<div class="dialog-top"><div><p class="eyebrow">${eyebrow}</p><h2 id="dialog-title">${escapeHTML(title)}</h2></div><button class="dialog-close" data-action="close-dialog" aria-label="Close preview">${icon("close")}</button></div>`;
+    function showTool(slug) {
+      const tool = tools.find((item)=>item.slug===slug);
+      if (!tool) return;
+      const group = categoryGroups.find((item)=>item.slug===categoryFilter && item.tools.includes(slug))||categoryGroups.find((item)=>item.tools.includes(slug));
+      lastFocusedTool=document.activeElement;
+      activeTool=tool.name;
+      let content=dialogTop(tool.name,`${escapeHTML(variant==="A" && group?group.name:tool.category)} · Prototype preview`)+`<p class="dialog-copy">${escapeHTML(tool.description)}.</p>`;
+      if (slug==="data-cleanup-suite") {
+        content+=`<div class="cleanup-grid"><label for="cleanup-input">Your text<textarea id="cleanup-input" spellcheck="false">  launch checklist\ninvoice draft\nlaunch checklist\nnext idea\ninvoice draft  </textarea></label><label for="cleanup-output">Clean result<textarea id="cleanup-output" readonly spellcheck="false" placeholder="Your clean list appears here"></textarea></label></div><div class="cleanup-toggles"><label><input type="checkbox" id="trim-lines" checked>Trim whitespace</label><label><input type="checkbox" id="dedupe-lines" checked>Remove duplicates</label><label><input type="checkbox" id="sort-lines">Sort A–Z</label></div><div class="cleanup-actions"><button class="button-primary" data-action="clean">Clean up my text ${icon("spark")}</button><p class="cleanup-result" id="cleanup-result" aria-live="polite">Ready for your text.</p></div>`;
+      } else if (slug==="invoice-builder") {
+        content+=`<div class="invoice-preview"><h3>Invoice</h3><p>SAMPLE PROJECT · STUDIO NORTH</p><div class="invoice-items"><p><span>Brand identity</span><span>$800.00</span></p><p><span>Social templates</span><span>$250.00</span></p><p><span>Total</span><span>$1,050.00</span></p></div><p>An example of the kind of invoice you can create in DoKit.</p></div>`;
+      } else {
+        content+=`<p class="dialog-copy">This landing-page preview introduces the tool. In DoKit, selecting it opens its dedicated workspace.</p>`;
+      }
+      content+=`<p class="dialog-status">${icon(tool.networkNote?"globe":"shield")}${tool.networkNote?escapeHTML(tool.networkNote):"This tool processes on your device."}</p>`;
+      if (slug!=="data-cleanup-suite") content+=`<div class="dialog-actions">${variant==="A"?(group?`<a class="button-primary" href="${escapeHTML(prototypeURL(group.slug))}">Explore ${escapeHTML(group.name)} ${icon("arrow")}</a>`:""):`<button class="button-primary" data-related="${tool.category}">Explore ${tool.category.toLowerCase()} tools ${icon("arrow")}</button>`}<button class="button-secondary" data-action="close-dialog">Back to the collection</button></div>`;
+      document.getElementById("dialog-content").innerHTML=content;
+      dialog.showModal();
+      updateState();
+    }
+
+    function cleanText() {
+      const input=document.getElementById("cleanup-input").value;
+      let lines=input.split(/\r?\n/);
+      if (document.getElementById("trim-lines").checked) lines=lines.map((line)=>line.trim());
+      lines=lines.filter((line)=>line.length>0);
+      const before=lines.length;
+      if (document.getElementById("dedupe-lines").checked) lines=[...new Set(lines)];
+      if (document.getElementById("sort-lines").checked) lines.sort((left,right)=>left.localeCompare(right));
+      document.getElementById("cleanup-output").value=lines.join("\n");
+      const removed=before-lines.length;
+      document.getElementById("cleanup-result").textContent=`${lines.length} ${lines.length===1?"line":"lines"} ready. ${removed} ${removed===1?"duplicate":"duplicates"} removed.`;
+    }
+
+    function showAbout() {
+      lastFocusedTool=document.activeElement;
+      activeTool="How DoKit works";
+      document.getElementById("dialog-content").innerHTML=dialogTop("Useful tools. Fewer hoops.","The DoKit approach")+`<ul class="about-list"><li><strong>Open and get going</strong><p>${tools.length} focused tools. No account required to use them.</p></li><li><strong>Local first</strong><p>Most transformations happen in your browser. Your content stays on your device when you use a local tool.</p></li><li><strong>Clear about network use</strong><p>API Request Tester, QR Code Builder, and YouTube Video Inspector use network services. Their network use is marked in the catalog and explained in their previews.</p></li><li><strong>Find your kind of work</strong><p>Five curated kits collect tools for business, documents, development, data, and media.</p></li></ul><div class="dialog-actions"><button class="button-primary" data-action="close-dialog">Got it ${icon("check")}</button></div>`;
+      dialog.showModal(); updateState();
+    }
+
+    document.addEventListener("click",(event)=>{
+      const button=event.target.closest("button,a");
+      if (!button) return;
+      if (button.dataset.variantKey) return renderVariant(button.dataset.variantKey);
+      if (button.dataset.tool) return showTool(button.dataset.tool);
+      if (button.hasAttribute("data-browse")) { event.preventDefault(); return browseAll(); }
+      if (button.dataset.kit) return selectKit(button.dataset.kit);
+      if (button.dataset.filter) {
+        kitFilter=button.dataset.filter;
+        categoryFilter="all"; expanded=kitFilter!=="all"; renderCatalog(); return;
+      }
+      if (button.dataset.query) {
+        query=button.dataset.query; kitFilter="all"; categoryFilter="all";
+        document.querySelector("[data-search]").value=query; renderCatalog();
+        document.getElementById("catalog").scrollIntoView({behavior:"smooth"}); return;
+      }
+      if (button.dataset.related) {
+        categoryFilter=button.dataset.related; kitFilter="all"; query=""; expanded=true;
+        document.querySelector("[data-search]").value="";
+        dialog.close(); renderCatalog(); document.getElementById("catalog").scrollIntoView({behavior:"smooth"}); return;
+      }
+      switch(button.dataset.action) {
+        case "previous": case "next": {
+          const keys=Object.keys(directions);
+          const step=button.dataset.action==="next"?1:-1;
+          renderVariant(keys[(keys.indexOf(variant)+step+keys.length)%keys.length]); break;
+        }
+        case "details": {
+          const details=document.getElementById("prototype-details"); details.hidden=!details.hidden;
+          document.querySelector(".prototype-info").setAttribute("aria-expanded",String(!details.hidden)); updateState(); break;
+        }
+        case "expand": expanded=!expanded; renderCatalog(); break;
+        case "browse": browseAll(); break;
+        case "about": showAbout(); break;
+        case "close-dialog": dialog.close(); break;
+        case "clean": cleanText(); break;
+      }
+    });
+    document.addEventListener("input",(event)=>{
+      if (event.target.matches("[data-search]")) { query=event.target.value; renderCatalog(); }
+      if (event.target.id==="cleanup-input") {
+        document.getElementById("cleanup-output").value="";
+        document.getElementById("cleanup-result").textContent="Text changed. Run cleanup to update the result.";
+      }
+    });
+    document.addEventListener("change",(event)=>{
+      if (["trim-lines","dedupe-lines","sort-lines"].includes(event.target.id)) {
+        document.getElementById("cleanup-output").value="";
+        document.getElementById("cleanup-result").textContent="Options changed. Run cleanup to update the result.";
+      }
+    });
+    document.addEventListener("keydown",(event)=>{
+      const typing=event.target.closest("input,textarea,select,[contenteditable]");
+      if ((event.ctrlKey||event.metaKey)&&event.key.toLowerCase()==="k"&&!dialog.open) {
+        const field=document.querySelector("[data-search]");
+        if (field) { event.preventDefault(); field.scrollIntoView({block:"center"}); field.focus(); }
+        return;
+      }
+      if (!typing&&!dialog.open&&!event.ctrlKey&&!event.metaKey&&["ArrowLeft","ArrowRight"].includes(event.key)) {
+        event.preventDefault(); const keys=Object.keys(directions); const step=event.key==="ArrowRight"?1:-1;
+        renderVariant(keys[(keys.indexOf(variant)+step+keys.length)%keys.length]);
+      }
+      if (event.key==="Escape") { document.getElementById("prototype-details").hidden=true; document.querySelector(".prototype-info").setAttribute("aria-expanded","false"); }
+    });
+    dialog.addEventListener("close",()=>{ activeTool="none"; updateState(); if(lastFocusedTool?.isConnected) lastFocusedTool.focus({preventScroll:true}); });
+    dialog.addEventListener("click",(event)=>{ if(event.target===dialog) { const bounds=dialog.getBoundingClientRect(); if(event.clientX<bounds.left||event.clientX>bounds.right||event.clientY<bounds.top||event.clientY>bounds.bottom) dialog.close(); } });
+    function renderFromURL() {
+      const params = new URLSearchParams(window.location.search);
+      const direction = Object.hasOwn(directions,params.get("variant"))?params.get("variant"):"A";
+      const categorySlug = direction==="A"?categoryGroups.find((group)=>group.slug===(params.get("category")||"").toLowerCase())?.slug||"all":"all";
+      if (!page.childElementCount || variant!==direction || categoryFilter!==categorySlug) renderVariant(direction,false,categorySlug);
+    }
+    window.addEventListener("popstate",renderFromURL);
+    renderFromURL();
+  </script>
+</body>
+</html>

@@ -1,16 +1,21 @@
 "use client";
 
 import { createContext, useContext, useEffect, useState } from "react";
-
-export type ThemePreference = "light" | "dark" | "system";
-type ResolvedTheme = "light" | "dark";
+import {
+  DEFAULT_THEME,
+  SYSTEM_THEME_QUERY,
+  THEME_STORAGE_KEY,
+  getThemePreference,
+  resolveTheme,
+  type ResolvedTheme,
+  type ThemePreference,
+} from "@/lib/theme";
 
 const ThemeContext = createContext<{
   theme: ThemePreference;
   resolvedTheme: ResolvedTheme;
   setTheme: (theme: ThemePreference) => void;
-  toggle: () => void;
-}>({ theme: "system", resolvedTheme: "dark", setTheme: () => {}, toggle: () => {} });
+}>({ theme: DEFAULT_THEME, resolvedTheme: "light", setTheme: () => {} });
 
 export function useTheme() {
   return useContext(ThemeContext);
@@ -21,55 +26,55 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
     theme: ThemePreference;
     resolvedTheme: ResolvedTheme;
     ready: boolean;
-  }>({ theme: "system", resolvedTheme: "dark", ready: false });
+  }>({ theme: DEFAULT_THEME, resolvedTheme: "light", ready: false });
 
   useEffect(() => {
-    const media = window.matchMedia("(prefers-color-scheme: dark)");
-    const resolve = (preference: ThemePreference): ResolvedTheme =>
-      preference === "system" ? (media.matches ? "dark" : "light") : preference;
-    const timer = window.setTimeout(() => {
-      const stored = localStorage.getItem("dokit-theme");
-      const initialTheme: ThemePreference = stored === "light" || stored === "dark" || stored === "system"
-        ? stored
-        : "system";
-      const resolved = resolve(initialTheme);
-      document.documentElement.setAttribute("data-theme", resolved);
-      setThemeState({ theme: initialTheme, resolvedTheme: resolved, ready: true });
-    }, 0);
+    const media = window.matchMedia(SYSTEM_THEME_QUERY);
+    const readStoredTheme = () => {
+      let preference: ThemePreference = DEFAULT_THEME;
+      try {
+        preference = getThemePreference(window.localStorage.getItem(THEME_STORAGE_KEY));
+      } catch {
+        // Storage may be unavailable; keep the system default usable.
+      }
+      setThemeState({ theme: preference, resolvedTheme: resolveTheme(preference, media.matches), ready: true });
+    };
+    const timer = window.setTimeout(readStoredTheme, 0);
     const handleSystemChange = () => {
       setThemeState((current) => {
         if (current.theme !== "system") return current;
-        const resolved = media.matches ? "dark" : "light";
-        document.documentElement.setAttribute("data-theme", resolved);
-        return { ...current, resolvedTheme: resolved };
+        return { ...current, resolvedTheme: resolveTheme(current.theme, media.matches) };
       });
     };
+    const handleStorageChange = (event: StorageEvent) => {
+      if (event.key === THEME_STORAGE_KEY || event.key === null) readStoredTheme();
+    };
     media.addEventListener("change", handleSystemChange);
+    window.addEventListener("storage", handleStorageChange);
     return () => {
       window.clearTimeout(timer);
       media.removeEventListener("change", handleSystemChange);
+      window.removeEventListener("storage", handleStorageChange);
     };
   }, []);
 
   useEffect(() => {
     if (!ready) return;
     document.documentElement.setAttribute("data-theme", resolvedTheme);
-    localStorage.setItem("dokit-theme", theme);
+    try {
+      window.localStorage.setItem(THEME_STORAGE_KEY, theme);
+    } catch {
+      // Appearance still applies for this visit when preference storage is disabled.
+    }
   }, [ready, resolvedTheme, theme]);
 
   const setTheme = (nextTheme: ThemePreference) => {
-    const resolved = nextTheme === "system"
-      ? window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"
-      : nextTheme;
+    const resolved = resolveTheme(nextTheme, window.matchMedia(SYSTEM_THEME_QUERY).matches);
     setThemeState({ theme: nextTheme, resolvedTheme: resolved, ready: true });
   };
 
-  const toggle = () => {
-    setTheme(resolvedTheme === "dark" ? "light" : "dark");
-  };
-
   return (
-    <ThemeContext.Provider value={{ theme, resolvedTheme, setTheme, toggle }}>
+    <ThemeContext.Provider value={{ theme, resolvedTheme, setTheme }}>
       {children}
     </ThemeContext.Provider>
   );

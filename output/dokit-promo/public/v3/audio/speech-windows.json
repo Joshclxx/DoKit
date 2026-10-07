@@ -1,0 +1,50 @@
+[
+  {
+    "name": "problem",
+    "startSeconds": 0.55,
+    "endSeconds": 2.1927916666666665,
+    "timeFit": 1.0
+  },
+  {
+    "name": "meet",
+    "startSeconds": 5.45,
+    "endSeconds": 9.109625,
+    "timeFit": 1.0
+  },
+  {
+    "name": "invoice",
+    "startSeconds": 10.45,
+    "endSeconds": 11.7215,
+    "timeFit": 1.0
+  },
+  {
+    "name": "compress",
+    "startSeconds": 15.1,
+    "endSeconds": 16.44575,
+    "timeFit": 1.0
+  },
+  {
+    "name": "qr",
+    "startSeconds": 19.0,
+    "endSeconds": 22.55,
+    "timeFit": 1.0622414084507044
+  },
+  {
+    "name": "value",
+    "startSeconds": 23.45,
+    "endSeconds": 27.121958333333332,
+    "timeFit": 1.0
+  },
+  {
+    "name": "ready",
+    "startSeconds": 29.45,
+    "endSeconds": 32.528416666666665,
+    "timeFit": 1.0
+  },
+  {
+    "name": "release",
+    "startSeconds": 35.35,
+    "endSeconds": 37.8,
+    "timeFit": 1.0491832653061224
+  }
+]

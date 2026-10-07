@@ -1,0 +1,29 @@
+{
+  "name": "dokit-promo",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "studio": "remotion studio src/index.ts --port=3001 --no-open",
+    "render": "remotion render src/index.ts DoKitPromo dokit-promo-1080p.mp4 --codec=h264 --crf=17 --pixel-format=yuv420p --image-format=png --color-space=bt709 --audio-codec=aac --concurrency=4",
+    "render:master": "remotion render src/index.ts DoKitPromo build/dokit-master.mkv --codec=h264-mkv --crf=17 --pixel-format=yuv420p --image-format=png --color-space=bt709 --audio-codec=pcm-16 --concurrency=4",
+    "typecheck": "tsc --noEmit",
+    "render:v2:master": "remotion render src/index.ts DoKitPromoV2 build/dokit-v2-master.mkv --codec=h264-mkv --crf=17 --pixel-format=yuv420p --image-format=png --color-space=bt709 --audio-codec=pcm-16 --concurrency=4",
+    "render:v2:windows": "powershell -NoProfile -File scripts/render-v2.ps1"
+  },
+  "dependencies": {
+    "@remotion/captions": "4.0.532",
+    "@remotion/cli": "4.0.532",
+    "@remotion/media": "4.0.532",
+    "@remotion/transitions": "4.0.532",
+    "react": "19.2.4",
+    "react-dom": "19.2.4",
+    "remotion": "4.0.532"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "typescript": "^5.9.0"
+  }
+}

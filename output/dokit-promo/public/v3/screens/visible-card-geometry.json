@@ -1,0 +1,62 @@
+[
+  {
+    "slug": "invoice-builder",
+    "file": "filtered-invoice.jpg",
+    "bounds": {
+      "height": 143.1875,
+      "width": 259.20001220703125,
+      "x": 312,
+      "y": 315.20001220703125
+    }
+  },
+  {
+    "slug": "image-compressor",
+    "file": "filtered-image-compressor.jpg",
+    "bounds": {
+      "height": 143.1875,
+      "width": 259.20001220703125,
+      "x": 312,
+      "y": 315.20001220703125
+    }
+  },
+  {
+    "slug": "qr-code-builder",
+    "file": "filtered-qr-code-builder.jpg",
+    "bounds": {
+      "height": 143.1875,
+      "width": 259.20001220703125,
+      "x": 312,
+      "y": 315.20001220703125
+    }
+  },
+  {
+    "slug": "markdown-editor",
+    "file": "filtered-markdown-editor.jpg",
+    "bounds": {
+      "height": 143.1875,
+      "width": 259.20001220703125,
+      "x": 312,
+      "y": 315.20001220703125
+    }
+  },
+  {
+    "slug": "data-cleanup-suite",
+    "file": "filtered-data-cleanup-suite.jpg",
+    "bounds": {
+      "height": 143.1875,
+      "width": 259.20001220703125,
+      "x": 312,
+      "y": 315.20001220703125
+    }
+  },
+  {
+    "slug": "ats-resume-builder",
+    "file": "filtered-ats-resume-builder.jpg",
+    "bounds": {
+      "height": 143.1875,
+      "width": 259.20001220703125,
+      "x": 312,
+      "y": 315.20001220703125
+    }
+  }
+]

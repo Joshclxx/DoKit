@@ -1,0 +1,469 @@
+[
+  {
+    "name": "hook",
+    "text": "Too many tabs. Too many small tasks.",
+    "voice": "en-US-GuyNeural",
+    "words": [
+      {
+        "text": "Too",
+        "startMs": 98.541,
+        "endMs": 280.582
+      },
+      {
+        "text": "many",
+        "startMs": 292.708,
+        "endMs": 559.708
+      },
+      {
+        "text": "tabs",
+        "startMs": 584.0,
+        "endMs": 1142.25
+      },
+      {
+        "text": "Too",
+        "startMs": 1978.166,
+        "endMs": 2148.082
+      },
+      {
+        "text": "many",
+        "startMs": 2160.208,
+        "endMs": 2415.083
+      },
+      {
+        "text": "small",
+        "startMs": 2439.333,
+        "endMs": 2754.874
+      },
+      {
+        "text": "tasks",
+        "startMs": 2767.0,
+        "endMs": 3385.916
+      }
+    ],
+    "startSeconds": 0.2,
+    "availableSeconds": 3.7
+  },
+  {
+    "name": "meet",
+    "text": "Meet Do Kit. Forty-one free tools, together in your browser.",
+    "voice": "en-US-GuyNeural",
+    "words": [
+      {
+        "text": "Meet",
+        "startMs": 98.541,
+        "endMs": 426.207
+      },
+      {
+        "text": "Do",
+        "startMs": 438.333,
+        "endMs": 668.916
+      },
+      {
+        "text": "Kit",
+        "startMs": 681.083,
+        "endMs": 1117.958
+      },
+      {
+        "text": "Forty-one",
+        "startMs": 1953.875,
+        "endMs": 2512.125
+      },
+      {
+        "text": "free",
+        "startMs": 2536.416,
+        "endMs": 2742.707
+      },
+      {
+        "text": "tools",
+        "startMs": 2767.0,
+        "endMs": 3167.5
+      },
+      {
+        "text": "together",
+        "startMs": 3313.125,
+        "endMs": 3762.166
+      },
+      {
+        "text": "in",
+        "startMs": 3786.416,
+        "endMs": 3859.249
+      },
+      {
+        "text": "your",
+        "startMs": 3883.5,
+        "endMs": 4017.0
+      },
+      {
+        "text": "browser",
+        "startMs": 4041.25,
+        "endMs": 4538.833
+      }
+    ],
+    "startSeconds": 4.25,
+    "availableSeconds": 4.45
+  },
+  {
+    "name": "mobile",
+    "text": "On your phone or your laptop. Find your tool. No login required.",
+    "voice": "en-US-GuyNeural",
+    "words": [
+      {
+        "text": "On",
+        "startMs": 98.541,
+        "endMs": 268.457
+      },
+      {
+        "text": "your",
+        "startMs": 292.708,
+        "endMs": 438.333
+      },
+      {
+        "text": "phone",
+        "startMs": 462.625,
+        "endMs": 850.958
+      },
+      {
+        "text": "or",
+        "startMs": 863.125,
+        "endMs": 996.625
+      },
+      {
+        "text": "your",
+        "startMs": 1020.875,
+        "endMs": 1154.375
+      },
+      {
+        "text": "laptop",
+        "startMs": 1178.625,
+        "endMs": 1736.875
+      },
+      {
+        "text": "Find",
+        "startMs": 2572.833,
+        "endMs": 2949.041
+      },
+      {
+        "text": "your",
+        "startMs": 2973.291,
+        "endMs": 3094.666
+      },
+      {
+        "text": "tool",
+        "startMs": 3118.916,
+        "endMs": 3543.666
+      },
+      {
+        "text": "No",
+        "startMs": 4381.083,
+        "endMs": 4660.208
+      },
+      {
+        "text": "login",
+        "startMs": 4672.333,
+        "endMs": 5097.083
+      },
+      {
+        "text": "required",
+        "startMs": 5121.375,
+        "endMs": 5728.166
+      }
+    ],
+    "startSeconds": 9.35,
+    "availableSeconds": 5.3
+  },
+  {
+    "name": "documents",
+    "text": "Turn Markdown notes into a clear document. Write, preview, and export to PDF.",
+    "voice": "en-US-GuyNeural",
+    "words": [
+      {
+        "text": "Turn",
+        "startMs": 98.541,
+        "endMs": 365.541
+      },
+      {
+        "text": "Markdown",
+        "startMs": 389.791,
+        "endMs": 850.957
+      },
+      {
+        "text": "notes",
+        "startMs": 875.25,
+        "endMs": 1142.25
+      },
+      {
+        "text": "into",
+        "startMs": 1166.5,
+        "endMs": 1384.958
+      },
+      {
+        "text": "a",
+        "startMs": 1397.083,
+        "endMs": 1469.916
+      },
+      {
+        "text": "clear",
+        "startMs": 1482.041,
+        "endMs": 1736.916
+      },
+      {
+        "text": "document",
+        "startMs": 1749.041,
+        "endMs": 2367.957
+      },
+      {
+        "text": "Write",
+        "startMs": 3216.0,
+        "endMs": 3531.541
+      },
+      {
+        "text": "preview",
+        "startMs": 3689.333,
+        "endMs": 4138.374
+      },
+      {
+        "text": "and",
+        "startMs": 4320.375,
+        "endMs": 4478.125
+      },
+      {
+        "text": "export",
+        "startMs": 4502.416,
+        "endMs": 4902.916
+      },
+      {
+        "text": "to",
+        "startMs": 4927.166,
+        "endMs": 5036.374
+      },
+      {
+        "text": "PDF",
+        "startMs": 5060.666,
+        "endMs": 5800.957
+      }
+    ],
+    "startSeconds": 15.4,
+    "availableSeconds": 6.2
+  },
+  {
+    "name": "regex",
+    "text": "Test patterns and see exactly what matches, with the Regex Builder.",
+    "voice": "en-US-GuyNeural",
+    "words": [
+      {
+        "text": "Test",
+        "startMs": 98.541,
+        "endMs": 353.416
+      },
+      {
+        "text": "patterns",
+        "startMs": 377.666,
+        "endMs": 814.541
+      },
+      {
+        "text": "and",
+        "startMs": 826.708,
+        "endMs": 911.666
+      },
+      {
+        "text": "see",
+        "startMs": 935.916,
+        "endMs": 1105.832
+      },
+      {
+        "text": "exactly",
+        "startMs": 1117.958,
+        "endMs": 1639.791
+      },
+      {
+        "text": "what",
+        "startMs": 1664.083,
+        "endMs": 1846.124
+      },
+      {
+        "text": "matches",
+        "startMs": 1858.25,
+        "endMs": 2295.125
+      },
+      {
+        "text": "with",
+        "startMs": 2489.333,
+        "endMs": 2622.833
+      },
+      {
+        "text": "the",
+        "startMs": 2647.083,
+        "endMs": 2744.166
+      },
+      {
+        "text": "Regex",
+        "startMs": 2768.458,
+        "endMs": 3144.666
+      },
+      {
+        "text": "Builder",
+        "startMs": 3156.791,
+        "endMs": 3581.541
+      }
+    ],
+    "startSeconds": 22.35,
+    "availableSeconds": 5.25
+  },
+  {
+    "name": "invoice",
+    "text": "Build client paperwork with line items and totals you can preview.",
+    "voice": "en-US-GuyNeural",
+    "words": [
+      {
+        "text": "Build",
+        "startMs": 98.541,
+        "endMs": 389.791
+      },
+      {
+        "text": "client",
+        "startMs": 414.083,
+        "endMs": 753.874
+      },
+      {
+        "text": "paperwork",
+        "startMs": 778.166,
+        "endMs": 1336.416
+      },
+      {
+        "text": "with",
+        "startMs": 1348.541,
+        "endMs": 1482.041
+      },
+      {
+        "text": "line",
+        "startMs": 1506.291,
+        "endMs": 1761.166
+      },
+      {
+        "text": "items",
+        "startMs": 1785.416,
+        "endMs": 2137.374
+      },
+      {
+        "text": "and",
+        "startMs": 2161.666,
+        "endMs": 2258.749
+      },
+      {
+        "text": "totals",
+        "startMs": 2283.0,
+        "endMs": 2647.083
+      },
+      {
+        "text": "you",
+        "startMs": 2671.375,
+        "endMs": 2768.458
+      },
+      {
+        "text": "can",
+        "startMs": 2792.708,
+        "endMs": 2938.333
+      },
+      {
+        "text": "preview",
+        "startMs": 2950.5,
+        "endMs": 3399.541
+      }
+    ],
+    "startSeconds": 28.35,
+    "availableSeconds": 5.25
+  },
+  {
+    "name": "benefit",
+    "text": "Less switching. More doing. Wherever you work.",
+    "voice": "en-US-GuyNeural",
+    "words": [
+      {
+        "text": "Less",
+        "startMs": 98.541,
+        "endMs": 389.791
+      },
+      {
+        "text": "switching",
+        "startMs": 414.083,
+        "endMs": 935.916
+      },
+      {
+        "text": "More",
+        "startMs": 1784.0,
+        "endMs": 2123.791
+      },
+      {
+        "text": "doing",
+        "startMs": 2148.041,
+        "endMs": 2609.207
+      },
+      {
+        "text": "Wherever",
+        "startMs": 3458.75,
+        "endMs": 3956.333
+      },
+      {
+        "text": "you",
+        "startMs": 3980.583,
+        "endMs": 4089.791
+      },
+      {
+        "text": "work",
+        "startMs": 4114.083,
+        "endMs": 4478.166
+      }
+    ],
+    "startSeconds": 34.25,
+    "availableSeconds": 3.45
+  },
+  {
+    "name": "outro",
+    "text": "Do Kit. Browse all tools, and keep moving.",
+    "voice": "en-US-GuyNeural",
+    "words": [
+      {
+        "text": "Do",
+        "startMs": 98.541,
+        "endMs": 389.791
+      },
+      {
+        "text": "Kit",
+        "startMs": 401.958,
+        "endMs": 863.124
+      },
+      {
+        "text": "Browse",
+        "startMs": 1711.166,
+        "endMs": 2075.249
+      },
+      {
+        "text": "all",
+        "startMs": 2099.5,
+        "endMs": 2245.125
+      },
+      {
+        "text": "tools",
+        "startMs": 2269.416,
+        "endMs": 2694.166
+      },
+      {
+        "text": "and",
+        "startMs": 2839.791,
+        "endMs": 2985.416
+      },
+      {
+        "text": "keep",
+        "startMs": 3009.708,
+        "endMs": 3228.166
+      },
+      {
+        "text": "moving",
+        "startMs": 3240.291,
+        "endMs": 3616.499
+      }
+    ],
+    "startSeconds": 38.25,
+    "availableSeconds": 3.55
+  }
+]

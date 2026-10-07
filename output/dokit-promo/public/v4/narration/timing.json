@@ -1,0 +1,322 @@
+[
+  {
+    "name": "hook",
+    "startSeconds": 0.25,
+    "availableSeconds": 4.4,
+    "text": "Assignments, clients, code. Tab overload?",
+    "voice": "en-US-JennyNeural",
+    "rate": "+5%",
+    "words": [
+      {
+        "text": "Assignments",
+        "startMs": 97.625,
+        "endMs": 776.208
+      },
+      {
+        "text": "clients",
+        "startMs": 930.958,
+        "endMs": 1454.749
+      },
+      {
+        "text": "code",
+        "startMs": 1597.625,
+        "endMs": 2002.375
+      },
+      {
+        "text": "Tab",
+        "startMs": 2821.416,
+        "endMs": 3047.624
+      },
+      {
+        "text": "overload",
+        "startMs": 3059.541,
+        "endMs": 3595.249
+      }
+    ]
+  },
+  {
+    "name": "meet",
+    "startSeconds": 5.2,
+    "availableSeconds": 4.4,
+    "text": "Meet Do Kit. Less tab chaos. More done.",
+    "voice": "en-US-JennyNeural",
+    "rate": "+5%",
+    "words": [
+      {
+        "text": "Meet",
+        "startMs": 97.625,
+        "endMs": 347.625
+      },
+      {
+        "text": "Do",
+        "startMs": 359.541,
+        "endMs": 514.291
+      },
+      {
+        "text": "Kit",
+        "startMs": 526.208,
+        "endMs": 978.583
+      },
+      {
+        "text": "Less",
+        "startMs": 1797.625,
+        "endMs": 2083.333
+      },
+      {
+        "text": "tab",
+        "startMs": 2095.25,
+        "endMs": 2321.458
+      },
+      {
+        "text": "chaos",
+        "startMs": 2333.333,
+        "endMs": 2964.291
+      },
+      {
+        "text": "More",
+        "startMs": 3785.708,
+        "endMs": 4059.499
+      },
+      {
+        "text": "done",
+        "startMs": 4071.416,
+        "endMs": 4499.999
+      }
+    ]
+  },
+  {
+    "name": "invoice",
+    "startSeconds": 10.15,
+    "availableSeconds": 2.6,
+    "text": "Invoice your work.",
+    "voice": "en-US-JennyNeural",
+    "rate": "+5%",
+    "words": [
+      {
+        "text": "Invoice",
+        "startMs": 97.625,
+        "endMs": 502.375
+      },
+      {
+        "text": "your",
+        "startMs": 514.291,
+        "endMs": 645.249
+      },
+      {
+        "text": "work",
+        "startMs": 657.125,
+        "endMs": 1085.708
+      }
+    ]
+  },
+  {
+    "name": "compress",
+    "startSeconds": 13.15,
+    "availableSeconds": 2.6,
+    "text": "Lighten your uploads.",
+    "voice": "en-US-JennyNeural",
+    "rate": "+5%",
+    "words": [
+      {
+        "text": "Lighten",
+        "startMs": 97.625,
+        "endMs": 419.041
+      },
+      {
+        "text": "your",
+        "startMs": 430.958,
+        "endMs": 573.833
+      },
+      {
+        "text": "uploads",
+        "startMs": 585.708,
+        "endMs": 1204.749
+      }
+    ]
+  },
+  {
+    "name": "qr",
+    "startSeconds": 16.15,
+    "availableSeconds": 2.6,
+    "text": "Share your project.",
+    "voice": "en-US-JennyNeural",
+    "rate": "+5%",
+    "words": [
+      {
+        "text": "Share",
+        "startMs": 97.625,
+        "endMs": 383.333
+      },
+      {
+        "text": "your",
+        "startMs": 395.25,
+        "endMs": 514.291
+      },
+      {
+        "text": "project",
+        "startMs": 526.208,
+        "endMs": 1180.958
+      }
+    ]
+  },
+  {
+    "name": "regex",
+    "startSeconds": 19.2,
+    "availableSeconds": 3.5,
+    "text": "Test patterns as you type.",
+    "voice": "en-US-JennyNeural",
+    "rate": "+5%",
+    "words": [
+      {
+        "text": "Test",
+        "startMs": 97.625,
+        "endMs": 430.958
+      },
+      {
+        "text": "patterns",
+        "startMs": 442.875,
+        "endMs": 871.458
+      },
+      {
+        "text": "as",
+        "startMs": 883.333,
+        "endMs": 990.458
+      },
+      {
+        "text": "you",
+        "startMs": 1002.375,
+        "endMs": 1097.625
+      },
+      {
+        "text": "type",
+        "startMs": 1109.541,
+        "endMs": 1561.916
+      }
+    ]
+  },
+  {
+    "name": "value",
+    "startSeconds": 23.25,
+    "availableSeconds": 5.0,
+    "text": "Forty-one free tools. No account required.",
+    "voice": "en-US-JennyNeural",
+    "rate": "+5%",
+    "words": [
+      {
+        "text": "Forty-one",
+        "startMs": 97.625,
+        "endMs": 657.166
+      },
+      {
+        "text": "free",
+        "startMs": 669.041,
+        "endMs": 871.416
+      },
+      {
+        "text": "tools",
+        "startMs": 883.333,
+        "endMs": 1454.749
+      },
+      {
+        "text": "No",
+        "startMs": 2273.791,
+        "endMs": 2488.082
+      },
+      {
+        "text": "account",
+        "startMs": 2500.0,
+        "endMs": 2821.416
+      },
+      {
+        "text": "required",
+        "startMs": 2833.333,
+        "endMs": 3416.666
+      }
+    ]
+  },
+  {
+    "name": "ready",
+    "startSeconds": 29.15,
+    "availableSeconds": 5.35,
+    "text": "Study. Create. Build. Focus on the work that matters.",
+    "voice": "en-US-JennyNeural",
+    "rate": "+5%",
+    "words": [
+      {
+        "text": "Study",
+        "startMs": 97.625,
+        "endMs": 669.041
+      },
+      {
+        "text": "Create",
+        "startMs": 1488.083,
+        "endMs": 2083.333
+      },
+      {
+        "text": "Build",
+        "startMs": 2904.75,
+        "endMs": 3345.208
+      },
+      {
+        "text": "Focus",
+        "startMs": 4166.666,
+        "endMs": 4571.416
+      },
+      {
+        "text": "on",
+        "startMs": 4583.333,
+        "endMs": 4690.458
+      },
+      {
+        "text": "the",
+        "startMs": 4702.375,
+        "endMs": 4773.791
+      },
+      {
+        "text": "work",
+        "startMs": 4785.708,
+        "endMs": 5047.624
+      },
+      {
+        "text": "that",
+        "startMs": 5059.541,
+        "endMs": 5214.291
+      },
+      {
+        "text": "matters",
+        "startMs": 5226.208,
+        "endMs": 5809.541
+      }
+    ]
+  },
+  {
+    "name": "release",
+    "startSeconds": 35.2,
+    "availableSeconds": 2.6,
+    "text": "Do Kit. Coming soon.",
+    "voice": "en-US-JennyNeural",
+    "rate": "+5%",
+    "words": [
+      {
+        "text": "Do",
+        "startMs": 97.625,
+        "endMs": 288.083
+      },
+      {
+        "text": "Kit",
+        "startMs": 300.0,
+        "endMs": 752.375
+      },
+      {
+        "text": "Coming",
+        "startMs": 1571.416,
+        "endMs": 1904.749
+      },
+      {
+        "text": "soon",
+        "startMs": 1916.666,
+        "endMs": 2357.124
+      }
+    ]
+  }
+]

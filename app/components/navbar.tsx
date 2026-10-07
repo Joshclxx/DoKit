@@ -3,13 +3,12 @@
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
-import { useTheme } from "./theme-provider";
+import { ThemeSwitcher } from "./theme-switcher";
 import { getToolBySlug } from "@/lib/tools";
 import { getKitBySlug } from "@/lib/kits";
 import { BackButton } from "./back-button";
 
 export function Navbar() {
-  const { resolvedTheme, toggle } = useTheme();
   const pathname = usePathname();
   const tool = pathname.startsWith("/tools/") ? getToolBySlug(pathname.slice("/tools/".length)) : undefined;
   const kit = pathname.startsWith("/kits/") ? getKitBySlug(pathname.slice("/kits/".length)) : undefined;
@@ -31,39 +30,7 @@ export function Navbar() {
           </Link>
         )}
         <div className="flex shrink-0 items-center">
-          <button
-            onClick={toggle}
-            aria-label={`Switch to ${resolvedTheme === "dark" ? "light" : "dark"} mode`}
-            className="flex h-11 w-11 items-center justify-center rounded-xl text-muted transition-colors hover:bg-surface-hover hover:text-foreground"
-          >
-            {resolvedTheme === "dark" ? (
-              <svg
-                className="h-6 w-6"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              >
-                <circle cx="12" cy="12" r="4" />
-                <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
-              </svg>
-            ) : (
-              <svg
-                className="h-6 w-6"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              >
-                <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
-              </svg>
-            )}
-          </button>
-
+          <ThemeSwitcher />
         </div>
       </nav>
     </header>

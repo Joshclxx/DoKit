@@ -1,0 +1,56 @@
+[
+  {
+    "name": "hook",
+    "startSeconds": 0.25,
+    "endSeconds": 3.96525,
+    "timeFit": 1
+  },
+  {
+    "name": "meet",
+    "startSeconds": 5.2,
+    "endSeconds": 9.6,
+    "timeFit": 1.0499997727272727
+  },
+  {
+    "name": "invoice",
+    "startSeconds": 10.15,
+    "endSeconds": 11.355708333333334,
+    "timeFit": 1
+  },
+  {
+    "name": "compress",
+    "startSeconds": 13.15,
+    "endSeconds": 14.47475,
+    "timeFit": 1
+  },
+  {
+    "name": "qr",
+    "startSeconds": 16.15,
+    "endSeconds": 17.450958333333332,
+    "timeFit": 1
+  },
+  {
+    "name": "regex",
+    "startSeconds": 19.2,
+    "endSeconds": 20.881916666666665,
+    "timeFit": 1
+  },
+  {
+    "name": "value",
+    "startSeconds": 23.25,
+    "endSeconds": 26.786666666666665,
+    "timeFit": 1
+  },
+  {
+    "name": "ready",
+    "startSeconds": 29.15,
+    "endSeconds": 34.5,
+    "timeFit": 1.1083254205607478
+  },
+  {
+    "name": "release",
+    "startSeconds": 35.2,
+    "endSeconds": 37.677125,
+    "timeFit": 1
+  }
+]

@@ -1,0 +1,274 @@
+[
+  {
+    "name": "problem",
+    "text": "Small tasks piling up?",
+    "startSeconds": 0.55,
+    "availableSeconds": 3.9,
+    "voice": "en-US-JennyNeural",
+    "words": [
+      {
+        "text": "Small",
+        "startMs": 99.5,
+        "endMs": 446.041
+      },
+      {
+        "text": "tasks",
+        "startMs": 458.416,
+        "endMs": 879.207
+      },
+      {
+        "text": "piling",
+        "startMs": 891.583,
+        "endMs": 1250.499
+      },
+      {
+        "text": "up",
+        "startMs": 1262.875,
+        "endMs": 1522.791
+      }
+    ]
+  },
+  {
+    "name": "meet",
+    "text": "Meet Do Kit. Your everyday browser toolkit.",
+    "startSeconds": 5.45,
+    "availableSeconds": 4.0,
+    "voice": "en-US-JennyNeural",
+    "words": [
+      {
+        "text": "Meet",
+        "startMs": 99.5,
+        "endMs": 359.416
+      },
+      {
+        "text": "Do",
+        "startMs": 371.791,
+        "endMs": 532.666
+      },
+      {
+        "text": "Kit",
+        "startMs": 545.041,
+        "endMs": 1015.332
+      },
+      {
+        "text": "Your",
+        "startMs": 1868.791,
+        "endMs": 2128.707
+      },
+      {
+        "text": "everyday",
+        "startMs": 2141.083,
+        "endMs": 2499.999
+      },
+      {
+        "text": "browser",
+        "startMs": 2512.375,
+        "endMs": 2896.041
+      },
+      {
+        "text": "toolkit",
+        "startMs": 2908.416,
+        "endMs": 3539.624
+      }
+    ]
+  },
+  {
+    "name": "invoice",
+    "text": "Build invoices,",
+    "startSeconds": 10.45,
+    "availableSeconds": 3.4,
+    "voice": "en-US-JennyNeural",
+    "words": [
+      {
+        "text": "Build",
+        "startMs": 99.5,
+        "endMs": 371.791
+      },
+      {
+        "text": "invoices",
+        "startMs": 384.166,
+        "endMs": 1151.499
+      }
+    ]
+  },
+  {
+    "name": "compress",
+    "text": "compress images,",
+    "startSeconds": 15.1,
+    "availableSeconds": 2.9,
+    "voice": "en-US-JennyNeural",
+    "words": [
+      {
+        "text": "compress",
+        "startMs": 99.5,
+        "endMs": 557.416
+      },
+      {
+        "text": "images",
+        "startMs": 569.791,
+        "endMs": 1225.749
+      }
+    ]
+  },
+  {
+    "name": "qr",
+    "text": "and create QR codes. All in one place.",
+    "startSeconds": 19.0,
+    "availableSeconds": 3.55,
+    "voice": "en-US-JennyNeural",
+    "words": [
+      {
+        "text": "and",
+        "startMs": 99.5,
+        "endMs": 272.75
+      },
+      {
+        "text": "create",
+        "startMs": 285.166,
+        "endMs": 631.707
+      },
+      {
+        "text": "QR",
+        "startMs": 644.041,
+        "endMs": 1002.957
+      },
+      {
+        "text": "codes",
+        "startMs": 1015.333,
+        "endMs": 1584.624
+      },
+      {
+        "text": "All",
+        "startMs": 2438.125,
+        "endMs": 2673.291
+      },
+      {
+        "text": "in",
+        "startMs": 2685.625,
+        "endMs": 2809.375
+      },
+      {
+        "text": "one",
+        "startMs": 2821.791,
+        "endMs": 3032.207
+      },
+      {
+        "text": "place",
+        "startMs": 3044.541,
+        "endMs": 3650.957
+      }
+    ]
+  },
+  {
+    "name": "value",
+    "text": "Forty-one free tools. No account required.",
+    "startSeconds": 23.45,
+    "availableSeconds": 5.0,
+    "voice": "en-US-JennyNeural",
+    "words": [
+      {
+        "text": "Forty-one",
+        "startMs": 99.5,
+        "endMs": 681.166
+      },
+      {
+        "text": "free",
+        "startMs": 693.583,
+        "endMs": 903.999
+      },
+      {
+        "text": "tools",
+        "startMs": 916.333,
+        "endMs": 1510.374
+      },
+      {
+        "text": "No",
+        "startMs": 2363.875,
+        "endMs": 2586.666
+      },
+      {
+        "text": "account",
+        "startMs": 2599.0,
+        "endMs": 2933.166
+      },
+      {
+        "text": "required",
+        "startMs": 2945.541,
+        "endMs": 3551.957
+      }
+    ]
+  },
+  {
+    "name": "ready",
+    "text": "Your everyday tasks, together in one toolkit.",
+    "startSeconds": 29.45,
+    "availableSeconds": 5.0,
+    "voice": "en-US-JennyNeural",
+    "words": [
+      {
+        "text": "Your",
+        "startMs": 99.5,
+        "endMs": 347.041
+      },
+      {
+        "text": "everyday",
+        "startMs": 359.416,
+        "endMs": 730.707
+      },
+      {
+        "text": "tasks",
+        "startMs": 743.083,
+        "endMs": 1386.666
+      },
+      {
+        "text": "together",
+        "startMs": 1510.416,
+        "endMs": 1943.582
+      },
+      {
+        "text": "in",
+        "startMs": 1955.958,
+        "endMs": 2079.708
+      },
+      {
+        "text": "one",
+        "startMs": 2092.083,
+        "endMs": 2290.083
+      },
+      {
+        "text": "toolkit",
+        "startMs": 2302.458,
+        "endMs": 2958.416
+      }
+    ]
+  },
+  {
+    "name": "release",
+    "text": "Do Kit. Coming soon.",
+    "startSeconds": 35.35,
+    "availableSeconds": 2.45,
+    "voice": "en-US-JennyNeural",
+    "words": [
+      {
+        "text": "Do",
+        "startMs": 99.5,
+        "endMs": 297.5
+      },
+      {
+        "text": "Kit",
+        "startMs": 309.916,
+        "endMs": 780.207
+      },
+      {
+        "text": "Coming",
+        "startMs": 1633.666,
+        "endMs": 1980.207
+      },
+      {
+        "text": "soon",
+        "startMs": 1992.583,
+        "endMs": 2450.499
+      }
+    ]
+  }
+]

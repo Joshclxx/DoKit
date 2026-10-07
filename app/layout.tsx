@@ -6,7 +6,9 @@ import { Footer } from "./components/footer";
 import { Sidebar } from "./components/sidebar";
 import { MobileTabBar } from "./components/mobile-tab-bar";
 import { SplashScreen } from "./components/splash-screen";
+import { AppShell } from "./components/app-shell";
 import { tools } from "@/lib/tools";
+import { DEFAULT_THEME, themeInitializationScript } from "@/lib/theme";
 
 const detectInstalledApp = `
   (() => {
@@ -45,11 +47,12 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      data-theme="dark"
+      data-theme={DEFAULT_THEME}
       suppressHydrationWarning
       className="h-full antialiased"
     >
       <head>
+        <script dangerouslySetInnerHTML={{ __html: themeInitializationScript }} />
         <script dangerouslySetInnerHTML={{ __html: detectInstalledApp }} />
         {/* Older cached stylesheets hide the toolkit on mobile web. */}
         <style>{`.dokit-system-shell { display: contents !important; }`}</style>
@@ -57,15 +60,14 @@ export default function RootLayout({
       <body className="min-h-full flex flex-col">
         <ThemeProvider>
           <SplashScreen />
-          <div className="dokit-system-shell">
-            <Sidebar />
-            <Navbar />
-            <div className="flex min-h-screen flex-1 flex-col md:pl-72">
-              <main className="flex-1 pb-20 md:pb-0">{children}</main>
-              <Footer />
-            </div>
-            <MobileTabBar />
-          </div>
+          <AppShell
+            sidebar={<Sidebar />}
+            navbar={<Navbar />}
+            footer={<Footer />}
+            mobileTabs={<MobileTabBar />}
+          >
+            {children}
+          </AppShell>
         </ThemeProvider>
       </body>
     </html>

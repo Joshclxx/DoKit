@@ -1,7 +1,8 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
-import { useTheme, type ThemePreference } from "./theme-provider";
+import { useEffect, useState } from "react";
+import { useTheme } from "./theme-provider";
+import { THEME_OPTIONS } from "@/lib/theme";
 import { useLocalStorage } from "@/lib/hooks/use-local-storage";
 import {
   currencies,
@@ -37,8 +38,6 @@ export function SettingsPanel() {
     const timer = window.setTimeout(() => setDataBytes(localDataSize()), 0);
     return () => window.clearTimeout(timer);
   }, [preferences]);
-
-  const themes = useMemo(() => ["system", "light", "dark"] as ThemePreference[], []);
 
   const updateProfile = (field: keyof DoKitPreferences["businessProfile"], value: string) => {
     setPreferences((current) => ({
@@ -81,8 +80,8 @@ export function SettingsPanel() {
         <div className="rounded-xl border border-border bg-surface p-4">
           <div className="mb-3 text-sm font-medium">Theme</div>
           <div className="grid grid-cols-3 rounded-lg border border-border bg-background p-1">
-            {themes.map((option) => (
-              <button key={option} type="button" onClick={() => setTheme(option)}
+            {THEME_OPTIONS.map((option) => (
+              <button key={option} type="button" aria-pressed={theme === option} onClick={() => setTheme(option)}
                 className={`rounded-md px-3 py-2 text-sm font-medium capitalize transition-colors ${theme === option ? "bg-accent text-accent-fg" : "text-muted hover:text-foreground"}`}>
                 {option}
               </button>

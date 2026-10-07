@@ -7,7 +7,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { kits, getKitTools } from "@/lib/kits";
 import { tools } from "@/lib/tools";
 import { RECENT_TOOLS_KEY } from "@/lib/preferences";
-import { useTheme } from "./theme-provider";
+import { ThemeSwitcher } from "./theme-switcher";
 
 function navClass(active: boolean) {
   return `flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition-colors ${
@@ -19,7 +19,6 @@ function navClass(active: boolean) {
 
 export function Sidebar() {
   const pathname = usePathname();
-  const { resolvedTheme, toggle } = useTheme();
   const [query, setQuery] = useState("");
   const [recentSlugs, setRecentSlugs] = useState<string[]>([]);
   const searchRef = useRef<HTMLInputElement>(null);
@@ -63,10 +62,11 @@ export function Sidebar() {
 
   return (
     <aside className="fixed inset-y-0 left-0 z-50 hidden w-72 flex-col border-r border-border bg-surface md:flex">
-      <div className="flex h-20 items-center border-b border-border px-5">
+      <div className="flex h-20 shrink-0 items-center justify-between gap-4 border-b border-border px-5">
         <Link href="/" aria-label="DoKit home">
           <Image src="/dokit_logo_title.svg" alt="DoKit" width={138} height={41} priority className="h-11 w-auto" />
         </Link>
+        <ThemeSwitcher />
       </div>
 
       <div className="relative px-4 pt-4">
@@ -106,7 +106,6 @@ export function Sidebar() {
         <div className="my-4 border-t border-border" />
         <div className="space-y-1">
           <Link href="/tools" className={navClass(pathname === "/tools")}><span aria-hidden>⌘</span><span className="flex-1">All tools</span><span className="text-xs opacity-70">{tools.length}</span></Link>
-          <Link href="/kits" className={navClass(pathname === "/kits")}><span aria-hidden>▦</span><span>Kits overview</span></Link>
         </div>
 
         {recentTools.length > 0 && (
@@ -122,7 +121,6 @@ export function Sidebar() {
 
         <div className="mt-auto space-y-1 pt-6">
           <Link href="/settings" className={navClass(pathname === "/settings")}>Settings</Link>
-          <button type="button" onClick={toggle} className={`${navClass(false)} w-full text-left`}>Switch to {resolvedTheme === "dark" ? "light" : "dark"}</button>
         </div>
       </nav>
     </aside>

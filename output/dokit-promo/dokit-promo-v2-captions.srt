@@ -1,0 +1,99 @@
+1
+00:00:00,299 --> 00:00:01,452
+Too many tabs.
+
+2
+00:00:02,178 --> 00:00:03,696
+Too many small tasks.
+
+3
+00:00:04,345 --> 00:00:05,432
+Meet DoKit.
+
+4
+00:00:06,124 --> 00:00:07,399
+Forty-one free tools,
+
+5
+00:00:07,428 --> 00:00:08,714
+together in your browser.
+
+6
+00:00:09,440 --> 00:00:10,134
+On your phone
+
+7
+00:00:10,135 --> 00:00:11,039
+or your laptop.
+
+8
+00:00:11,690 --> 00:00:12,683
+Find your tool.
+
+9
+00:00:13,334 --> 00:00:14,669
+No login required.
+
+10
+00:00:15,499 --> 00:00:16,566
+Turn Markdown notes
+
+11
+00:00:16,566 --> 00:00:17,878
+into a clear document.
+
+12
+00:00:18,616 --> 00:00:19,648
+Write, preview,
+
+13
+00:00:19,720 --> 00:00:21,311
+and export to PDF.
+
+14
+00:00:22,449 --> 00:00:23,176
+Test patterns
+
+15
+00:00:23,177 --> 00:00:24,755
+and see exactly what matches,
+
+16
+00:00:24,839 --> 00:00:26,042
+with the Regex Builder.
+
+17
+00:00:28,449 --> 00:00:29,698
+Build client paperwork
+
+18
+00:00:29,699 --> 00:00:30,511
+with line items
+
+19
+00:00:30,512 --> 00:00:31,860
+and totals you can preview.
+
+20
+00:00:34,324 --> 00:00:35,065
+Less switching.
+
+21
+00:00:35,594 --> 00:00:36,326
+More doing.
+
+22
+00:00:36,856 --> 00:00:37,735
+Wherever you work.
+
+23
+00:00:38,344 --> 00:00:39,184
+DoKit.
+
+24
+00:00:39,885 --> 00:00:40,933
+Browse all tools,
+
+25
+00:00:40,963 --> 00:00:41,814
+and keep moving.

@@ -1,0 +1,354 @@
+[
+  {
+    "height": 36,
+    "href": "/tools/qr-code-builder",
+    "text": "QR Code Builder",
+    "width": 255.1999969482422,
+    "x": 16,
+    "y": 569.7999877929688
+  },
+  {
+    "height": 36,
+    "href": "/tools/image-compressor",
+    "text": "Image Compressor",
+    "width": 255.1999969482422,
+    "x": 16,
+    "y": 609.7999877929688
+  },
+  {
+    "height": 36,
+    "href": "/tools/invoice-builder",
+    "text": "Invoice Builder",
+    "width": 255.1999969482422,
+    "x": 16,
+    "y": 649.7999877929688
+  },
+  {
+    "height": 143.1875,
+    "href": "/tools/ats-resume-builder",
+    "text": "PlanningATS Resume BuilderBuild ATS-optimised resumes with 7 themes, keyword scoring, and PDF/HTML export›",
+    "width": 256.3999938964844,
+    "x": 312,
+    "y": 315.20001220703125
+  },
+  {
+    "height": 143.1875,
+    "href": "/tools/text-pattern-extractor",
+    "text": "TextText Pattern ExtractorExtract emails, URLs, numbers, dates, and custom regex patterns from any text›",
+    "width": 256.3999938964844,
+    "x": 584.4000244140625,
+    "y": 315.20001220703125
+  },
+  {
+    "height": 143.1875,
+    "href": "/tools/data-cleanup-suite",
+    "text": "TextData Cleanup SuiteNormalize, deduplicate, sort, and reformat messy text lists›",
+    "width": 256.3999938964844,
+    "x": 312,
+    "y": 474.3875122070313
+  },
+  {
+    "height": 143.1875,
+    "href": "/tools/csv-table-builder",
+    "text": "TextCSV / Table BuilderEdit tabular data visually; export as CSV, Markdown, JSON, HTML, or SQL›",
+    "width": 256.3999938964844,
+    "x": 584.4000244140625,
+    "y": 474.3875122070313
+  },
+  {
+    "height": 163.1875,
+    "href": "/tools/regex-builder",
+    "text": "DeveloperRegex BuilderBuild, test, and debug regular expressions with live match highlighting›",
+    "width": 256.3999938964844,
+    "x": 312,
+    "y": 633.5750122070312
+  },
+  {
+    "height": 163.1875,
+    "href": "/tools/structured-communication-builder",
+    "text": "PlanningStructured Communication BuilderGenerate follow-ups, inquiries, reminders, and cover letters from templates›",
+    "width": 256.3999938964844,
+    "x": 584.4000244140625,
+    "y": 633.5750122070312
+  },
+  {
+    "height": 143.1875,
+    "href": "/tools/markdown-editor",
+    "text": "TextMarkdown EditorFull-featured split-pane Markdown editor with live preview and export›",
+    "width": 256.3999938964844,
+    "x": 312,
+    "y": 812.7625122070312
+  },
+  {
+    "height": 143.1875,
+    "href": "/tools/proposal-generator",
+    "text": "PlanningProposal GeneratorDraft client proposals with scope, timeline, pricing, and next steps›",
+    "width": 256.3999938964844,
+    "x": 584.4000244140625,
+    "y": 812.7625122070312
+  },
+  {
+    "height": 143.1875,
+    "href": "/tools/api-request-tester",
+    "text": "OnlineDeveloperAPI Request TesterSend CORS-enabled HTTP requests with headers, params, and JSON body from the browser›",
+    "width": 256.3999938964844,
+    "x": 312,
+    "y": 971.9500122070312
+  },
+  {
+    "height": 143.1875,
+    "href": "/tools/curl-converter",
+    "text": "DevelopercURL ConverterConvert cURL commands to fetch/Axios snippets and vice-versa›",
+    "width": 256.3999938964844,
+    "x": 584.4000244140625,
+    "y": 971.9500122070312
+  },
+  {
+    "height": 143.1875,
+    "href": "/tools/timezone-overlap",
+    "text": "PlanningTimezone OverlapFind overlapping meeting windows across two or more time zones›",
+    "width": 256.3999938964844,
+    "x": 312,
+    "y": 1131.1375732421875
+  },
+  {
+    "height": 143.1875,
+    "href": "/tools/pricing-calculator",
+    "text": "NumbersPricing CalculatorBreak down totals with flat amounts, percentages, and discount layers›",
+    "width": 256.3999938964844,
+    "x": 584.4000244140625,
+    "y": 1131.1375732421875
+  },
+  {
+    "height": 143.1875,
+    "href": "/tools/quotation-generator",
+    "text": "NumbersQuotation GeneratorBuild itemized quotes with totals, tax, validity date, and PDF export›",
+    "width": 256.3999938964844,
+    "x": 312,
+    "y": 1290.3250732421875
+  },
+  {
+    "height": 143.1875,
+    "href": "/tools/invoice-builder",
+    "text": "NumbersInvoice BuilderCreate professional invoices with logo, line items, tax, and 6 templates›",
+    "width": 256.3999938964844,
+    "x": 584.4000244140625,
+    "y": 1290.3250732421875
+  },
+  {
+    "height": 143.1875,
+    "href": "/tools/currency-converter",
+    "text": "NumbersCurrency ConverterConvert between 30 currencies using approximate offline reference rates›",
+    "width": 256.3999938964844,
+    "x": 312,
+    "y": 1449.5125732421875
+  },
+  {
+    "height": 143.1875,
+    "href": "/tools/image-compressor",
+    "text": "MediaImage CompressorCompress images client-side while preserving visual quality›",
+    "width": 256.3999938964844,
+    "x": 584.4000244140625,
+    "y": 1449.5125732421875
+  },
+  {
+    "height": 143.1875,
+    "href": "/tools/social-post-mockup-builder",
+    "text": "MediaSocial Post Mockup BuilderPreview social posts with profile UI, stats, comments per platform›",
+    "width": 256.3999938964844,
+    "x": 312,
+    "y": 1608.7000732421875
+  },
+  {
+    "height": 143.1875,
+    "href": "/tools/qr-code-builder",
+    "text": "OnlineLinksQR Code BuilderGenerate customized QR codes with rich payloads and export options›",
+    "width": 256.3999938964844,
+    "x": 584.4000244140625,
+    "y": 1608.7000732421875
+  },
+  {
+    "height": 143.1875,
+    "href": "/tools/text-extractor",
+    "text": "TextText ExtractorExtract text from plain-text files and basic selectable PDFs; preview images for transcription›",
+    "width": 256.3999938964844,
+    "x": 312,
+    "y": 1767.8875732421875
+  },
+  {
+    "height": 143.1875,
+    "href": "/tools/images-to-pdf",
+    "text": "PDFImages to PDFArrange images on standard pages and download them as a PDF›",
+    "width": 256.3999938964844,
+    "x": 584.4000244140625,
+    "y": 1767.8875732421875
+  },
+  {
+    "height": 143.1875,
+    "href": "/tools/nginx-config-generator",
+    "text": "DeveloperNginx Config GeneratorBuild complete Nginx server configs with SSL, proxy, and security headers›",
+    "width": 256.3999938964844,
+    "x": 312,
+    "y": 1927.0750732421875
+  },
+  {
+    "height": 143.1875,
+    "href": "/tools/htaccess-rules-generator",
+    "text": "Developer.htaccess Rules GeneratorCreate Apache redirect rules from simple toggles and form inputs›",
+    "width": 256.3999938964844,
+    "x": 584.4000244140625,
+    "y": 1927.0750732421875
+  },
+  {
+    "height": 143.1875,
+    "href": "/tools/youtube-video-inspector",
+    "text": "OnlineLinksYouTube Video InspectorParse YouTube links locally and preview network-hosted thumbnails and embeds›",
+    "width": 256.3999938964844,
+    "x": 312,
+    "y": 2086.262451171875
+  },
+  {
+    "height": 143.1875,
+    "href": "/tools/jwt-decoder",
+    "text": "DeveloperJWT DecoderDecode JWT header and payload locally in the browser›",
+    "width": 256.3999938964844,
+    "x": 584.4000244140625,
+    "y": 2086.262451171875
+  },
+  {
+    "height": 143.1875,
+    "href": "/tools/diagram-builder",
+    "text": "DeveloperDiagram BuilderBuild flowcharts, ERDs, and architecture maps with JSON editing›",
+    "width": 256.3999938964844,
+    "x": 312,
+    "y": 2245.449951171875
+  },
+  {
+    "height": 143.1875,
+    "href": "/tools/food-costing-tool",
+    "text": "NumbersFood Costing ToolCalculate recipe costs, food cost %, and menu pricing›",
+    "width": 256.3999938964844,
+    "x": 584.4000244140625,
+    "y": 2245.449951171875
+  },
+  {
+    "height": 143.1875,
+    "href": "/tools/sketch-wireframe-tool",
+    "text": "MediaSketch & Wireframe ToolPlace and edit common wireframe components on a simple canvas›",
+    "width": 256.3999938964844,
+    "x": 312,
+    "y": 2404.637451171875
+  },
+  {
+    "height": 143.1875,
+    "href": "/tools/focusflow",
+    "text": "PlanningFocusFlowPomodoro timer and task manager in one focused workspace›",
+    "width": 256.3999938964844,
+    "x": 584.4000244140625,
+    "y": 2404.637451171875
+  },
+  {
+    "height": 143.1875,
+    "href": "/tools/capstone-idea-builder",
+    "text": "PlanningCapstone Idea BuilderGenerate a structured capstone concept from domain and problem input›",
+    "width": 256.3999938964844,
+    "x": 312,
+    "y": 2563.824951171875
+  },
+  {
+    "height": 143.1875,
+    "href": "/tools/bulk-certificate-generator",
+    "text": "PlanningBulk Certificate GeneratorGenerate professional certificates in bulk from a name list›",
+    "width": 256.3999938964844,
+    "x": 584.4000244140625,
+    "y": 2563.824951171875
+  },
+  {
+    "height": 143.1875,
+    "href": "/tools/id-card-badge-generator",
+    "text": "MediaID Card / Badge GeneratorDesign and bulk-generate ID cards with photo, QR, and custom fields›",
+    "width": 256.3999938964844,
+    "x": 312,
+    "y": 2723.012451171875
+  },
+  {
+    "height": 143.1875,
+    "href": "/tools/icon-system-builder",
+    "text": "MediaIcon System BuilderCustomize a built-in SVG icon set and export SVG or React components›",
+    "width": 256.3999938964844,
+    "x": 584.4000244140625,
+    "y": 2723.012451171875
+  },
+  {
+    "height": 143.1875,
+    "href": "/tools/system-spec-builder",
+    "text": "DeveloperSystem Spec BuilderOutput agent-ready system prompts, Markdown specs, and JSON configs›",
+    "width": 256.3999938964844,
+    "x": 312,
+    "y": 2882.199951171875
+  },
+  {
+    "height": 143.1875,
+    "href": "/tools/svg-system-builder",
+    "text": "MediaSVG System BuilderBuild and export structured SVG icons and logos with live code output›",
+    "width": 256.3999938964844,
+    "x": 584.4000244140625,
+    "y": 2882.199951171875
+  },
+  {
+    "height": 143.1875,
+    "href": "/tools/ui-system-blueprint",
+    "text": "PlanningUI System BlueprintBrowse 54 UI templates and export AI-ready design rules›",
+    "width": 256.3999938964844,
+    "x": 312,
+    "y": 3041.387451171875
+  },
+  {
+    "height": 143.1875,
+    "href": "/tools/color-system-toolkit",
+    "text": "MediaColor System ToolkitBuild color palettes, harmonies, gradients, and design tokens›",
+    "width": 256.3999938964844,
+    "x": 584.4000244140625,
+    "y": 3041.387451171875
+  },
+  {
+    "height": 163.1875,
+    "href": "/tools/contract-agreement-builder",
+    "text": "PlanningContract & Agreement BuilderGenerate dynamic business and personal contracts with live preview›",
+    "width": 256.3999938964844,
+    "x": 312,
+    "y": 3200.574951171875
+  },
+  {
+    "height": 163.1875,
+    "href": "/tools/encoder-decoder",
+    "text": "DeveloperEncoder / DecoderEncode and decode Base64, URL, HTML, Hex, Binary, and Unicode›",
+    "width": 256.3999938964844,
+    "x": 584.4000244140625,
+    "y": 3200.574951171875
+  },
+  {
+    "height": 143.1875,
+    "href": "/tools/password-generator",
+    "text": "DeveloperPassword GeneratorGenerate strong passwords with customizable length, characters, and entropy scoring›",
+    "width": 256.3999938964844,
+    "x": 312,
+    "y": 3379.762451171875
+  },
+  {
+    "height": 143.1875,
+    "href": "/tools/hash-generator",
+    "text": "DeveloperHash GeneratorGenerate SHA-1, SHA-256, SHA-384, and SHA-512 hashes from text input›",
+    "width": 256.3999938964844,
+    "x": 584.4000244140625,
+    "y": 3379.762451171875
+  },
+  {
+    "height": 143.1875,
+    "href": "/tools/markdown-to-pdf",
+    "text": "PDFMarkdown to PDF ConverterWrite or paste Markdown, preview the formatted document, and download it as a PDF›",
+    "width": 256.3999938964844,
+    "x": 312,
+    "y": 3538.949951171875
+  }
+]
